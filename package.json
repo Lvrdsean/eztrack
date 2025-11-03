@@ -1,0 +1,10 @@
+{
+  "name": "eztrack",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+  "dev": "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\""
+  },
+  "keywords": [],
+  "author": ""
+}
