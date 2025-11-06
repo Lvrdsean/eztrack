@@ -1,9 +1,12 @@
+@use "@sass/colors" as colors;
+
 .login {
     &__screen {
         display: flex;
         flex-direction: column;
         align-items: center;
         min-height: 100vh;
+        background: colors.$pink;
     }
 
     &__container {
