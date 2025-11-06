@@ -1,0 +1,54 @@
+import { ButtonType } from "../../types/Button";
+import { ReactNode } from "react";
+import "./Button.scss";
+
+type ButtonProps = {
+    type: ButtonType;
+    onClick: () => void;
+    children: ReactNode;
+    className?: string;
+};
+
+const Button: React.FC<ButtonProps> = ({
+    type,
+    onClick,
+    children,
+    className,
+}) => {
+    // helper functions
+    const getClassName = () => {
+        let newClassName = "button";
+
+        switch (type) {
+            case ButtonType.PRIMARY:
+                newClassName += " button--primary";
+                break;
+            case ButtonType.SECONDARY:
+                newClassName += " button--secondary";
+                break;
+            case ButtonType.PRIMARY_BLUE:
+                newClassName += " button--primary_blue";
+                break;
+        }
+
+        if (className) {
+            newClassName += " " + className;
+        }
+
+        return newClassName;
+    };
+
+    return (
+        <button
+            className={getClassName()}
+            onClick={(e) => {
+                e.preventDefault();
+                onClick();
+            }}
+        >
+            {children}
+        </button>
+    );
+};
+
+export default Button;
