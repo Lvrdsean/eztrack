@@ -1,9 +1,9 @@
 export class Resume {
   constructor(id, date, resumeName, resumeLink) {
     this.id = id;
-    this.date = date;
-    this.resumeName = resumeName;
-    this.resumeLink = resumeLink;
+    this.date = date ?? "Unavailable";
+    this.resumeName = resumeName ?? "Unavailable";
+    this.resumeLink = resumeLink; //required
   }
 
   getResumeName() {

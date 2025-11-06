@@ -6,6 +6,7 @@ export class ApplicationDetail {
   constructor(
     id,
     jobTitle,
+    dateAdded,
     companyName,
     location,
     salary,
@@ -19,20 +20,21 @@ export class ApplicationDetail {
     jobLink = "",
     archived = false
   ) {
-    this.id = id;
-    this.jobTitle = jobTitle;
-    this.companyName = companyName;
-    this.location = location;
-    this.salary = salary;
-    this.qualifications = qualifications;
-    this.responsibilities = responsibilities;
-    this.jobType = jobType;
-    this.workModel = workModel;
-    this.benefits = benefits;
-    this.trackerStatus = trackerStatus;
-    this.highlightArea = highlightArea;
-    this.jobLink = jobLink;
-    this.archived = archived;
+    this.id = id ?? null;
+    this.jobTitle = jobTitle ?? "Unavailable";
+    this.dateAdded = dateAdded ?? new Date();
+    this.companyName = companyName ?? "Unavailable";
+    this.location = location ?? "Unavailable";
+    this.salary = salary ?? "Unavailable";
+    this.qualifications = qualifications ?? "Unavailable";
+    this.responsibilities = responsibilities ?? "Unavailable";
+    this.jobType = jobType ?? "Full-Time";
+    this.workModel = workModel ?? "Hybrid";
+    this.benefits = benefits ?? "Unavailable";
+    this.trackerStatus = trackerStatus ?? "Considering";
+    this.highlightArea = highlightArea ?? [];
+    this.jobLink = jobLink; //required
+    this.archived = archived ?? false;
   }
 
   webscrapeDetails() {
