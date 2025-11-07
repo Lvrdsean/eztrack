@@ -2,21 +2,16 @@
 import { initializeApp, getApps } from "firebase/app";
 import { getAuth } from "firebase/auth";
 
-// Just so it doesn't get fuzzy with ENV connections
-declare const process: {
-  env: Record<string, string | undefined>;
-};
-
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
+  apiKey: "AIzaSyCNLHBJnezlNYqgDyH1SE7S6UP8Vks_F50",
+  authDomain: "eztrack-1f184.firebaseapp.com",
+  projectId: "eztrack-1f184",
+  storageBucket: "eztrack-1f184.firebasestorage.app",
+  messagingSenderId: "25676318947",
+  appId: "1:25676318947:web:2beaeeaa262585a510ddd6",
+  measurementId: "G-D5N6QRL3SG"
 };
 
 // Initialize Firebase

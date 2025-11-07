@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { auth } from "../../lib/firebase";
 import { signInWithEmailAndPassword } from "firebase/auth";
 
-const Login = () => {
+const LoginScreen = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
@@ -65,4 +65,4 @@ const Login = () => {
   );
 };
 
-export default Login;
+export default LoginScreen;
