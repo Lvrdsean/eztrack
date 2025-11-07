@@ -1,6 +1,6 @@
 import admin from "../config/firebaseAdmin.js";
 
-export const verifyFirebaseToken = async (req, res, next) => {
+export const authenticateToken = async (req, res, next) => {
   const authHeader = req.headers.authorization;
 
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
@@ -14,7 +14,7 @@ export const verifyFirebaseToken = async (req, res, next) => {
     req.user = decodedToken;
     next();
   } catch (error) {
-    console.error("❌ Token verification error:", error);
+    console.error("Token verification error:", error);
     res.status(401).json({ message: "Unauthorized: Invalid token" });
   }
 };
