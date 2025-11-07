@@ -1,0 +1,59 @@
+@use "@sass/colors" as colors;
+
+.button {
+    border-radius: 20px;
+    color: colors.$white;
+    border: none;
+    transition: all ease-out 300ms;
+    padding: 10px 16px;
+
+    &:hover {
+        cursor: pointer;
+    }
+
+    &--primary {
+        color: colors.$white;
+        background: colors.$black;
+
+        &:hover {
+            background: colors.$gray-100;
+        }
+    }
+
+    &--secondary {
+        color: colors.$white;
+        background: transparent;
+        border: 2px solid colors.$white;
+        box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.3),
+            0 2px 3px rgba(0, 0, 0, 0.3);
+        text-shadow: 0 2px 2px rgba(0, 0, 0, 0.3);
+
+        &:hover {
+            opacity: 0.75;
+            box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.25),
+                0 2px 3px rgba(0, 0, 0, 0.25);
+            text-shadow: 0 2px 2px rgba(0, 0, 0, 0.25);
+        }
+    }
+
+    &--primary_blue {
+        color: colors.$white;
+        background: colors.$blue-1;
+
+        &:hover {
+            opacity: 0.7;
+        }
+    }
+
+    &--link {
+        color: colors.$link-blue;
+        background: transparent;
+        font-size: 14px;
+
+        padding: 0px;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}

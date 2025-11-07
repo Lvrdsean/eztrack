@@ -1,10 +1,11 @@
 import { Routes, Route } from "react-router-dom";
-import Login from "./screens/login/LoginScreen";
+import LoginScreen from "./screens/login/LoginScreen";
+import React from "react";
 
 const App = () => {
     return (
         <Routes>
-            <Route path="/" element={<Login />} />
+            <Route path="/" element={<LoginScreen />} />
         </Routes>
     );
 };
