@@ -44,4 +44,16 @@
             opacity: 0.7;
         }
     }
+
+    &--link {
+        color: colors.$link-blue;
+        background: transparent;
+        font-size: 14px;
+
+        padding: 0px;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
 }

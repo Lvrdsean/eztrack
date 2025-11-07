@@ -29,6 +29,9 @@ const Button: React.FC<ButtonProps> = ({
             case ButtonType.PRIMARY_BLUE:
                 newClassName += " button--primary_blue";
                 break;
+            case ButtonType.LINK:
+                newClassName += " button--link";
+                break;
         }
 
         if (className) {
