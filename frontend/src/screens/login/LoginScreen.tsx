@@ -44,47 +44,45 @@ const LoginScreen = () => {
     <div className="login__screen">
       <div className="login__modal">
         <EzTrack />
-          <form onSubmit={handleLogin}>
-            <div className="login__input_container">
-                <p>Username</p>
-                <input
-                  type="email"
-                  placeholder="Email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-                <p>Password</p>
-                <input
-                  type="password"
-                  placeholder="Password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                />
-                <Button
-                    className="login__forgot_password_button"
-                    onClick={() => {}}
-                    type={ButtonType.LINK}
-                >
-                    Forgot password?
-                </Button>
-                {error && <p className="error">{error}</p>}
-            </div>
-            <Button
-                className="login__login_button"
-                onClick={() => {}}
-                type={ButtonType.PRIMARY_BLUE}
-            >
-                Login
-            </Button>
-            <div className="login__account_container">
-                <p>Don't have an account?</p>
-                <Button onClick={() => {}} type={ButtonType.LINK}>
-                    Sign up
-                </Button>
-            </div>
-          </form>
+          <div className="login__input_container">
+              <p>Username</p>
+              <input
+                type="email"
+                placeholder="Email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+              <p>Password</p>
+              <input
+                type="password"
+                placeholder="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+              <Button
+                  className="login__forgot_password_button"
+                  onClick={() => {}}
+                  type={ButtonType.LINK}
+              >
+                  Forgot password?
+              </Button>
+              {error && <p className="error">{error}</p>}
+          </div>
+          <Button
+              className="login__login_button"
+              onClick={() => handleLogin}
+              type={ButtonType.PRIMARY_BLUE}
+          >
+              Login
+          </Button>
+          <div className="login__account_container">
+              <p>Don't have an account?</p>
+              <Button onClick={() => {}} type={ButtonType.LINK}>
+                  Sign up
+              </Button>
+          </div>
       </div>
     </div>
   );
