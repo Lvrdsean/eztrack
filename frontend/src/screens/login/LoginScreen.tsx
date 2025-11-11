@@ -72,7 +72,7 @@ const LoginScreen = () => {
           </div>
           <Button
               className="login__login_button"
-              onClick={() => handleLogin}
+              onClick={handleLogin}
               type={ButtonType.PRIMARY_BLUE}
           >
               Login
