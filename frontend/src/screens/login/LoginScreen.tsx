@@ -2,8 +2,7 @@
 import "./LoginScreen.scss";
 import { useState } from "react";
 import { ModalType } from "@/types/Modal";
-import { auth } from "../../lib/firebase";
-import { signInWithEmailAndPassword } from "firebase/auth";
+import AuthService from "@/services/AuthService";
 import LoginModal from "@/screens/login/components/LoginModal";
 import ForgotPasswordModal from "@/screens/login/components/ForgotPasswordModal";
 import ResetConfirmModal from "@/screens/login/components/ResetConfirmModal";
@@ -16,36 +15,15 @@ const LoginScreen = () => {
     const [error, setError] = useState(null);
     const [activeModal, setActiveModal] = useState<ModalType>(ModalType.LOGIN);
 
-    // event handlers
     const handleLogin = async () => {
-        try {
-            // Sign in with Firebase
-            const userCredential = await signInWithEmailAndPassword(
-                auth,
-                email,
-                password
-            );
-            const user = userCredential.user;
-            console.log("Firebase logged in:", user);
-
-            // Retrieve the Firebase ID token
-            const token = await user.getIdToken();
-
-            // Send it to your backend for verification
-            const res = await fetch("http://localhost:5050/api/users/profile", {
-                method: "GET",
-                headers: {
-                    "Content-Type": "application/json",
-                    Authorization: `Bearer ${token}`, // ** This is key **
-                },
-            });
-
-            const data = await res.json();
-            console.log("Backend response:", data);
-        } catch (err: any) {
-            console.error("Login error:", err);
-            setError(err.message);
-        }
+    try {
+        const { user, data } = await AuthService.login(email, password);
+        console.log("Firebase user:", user);
+        console.log("Backend response:", data);
+    } catch (err: any) {
+        console.error("Login error:", err);
+        setError(err.message);
+    }
     };
 
     return (
