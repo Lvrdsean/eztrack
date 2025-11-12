@@ -1,0 +1,14 @@
+@use "@sass/colors" as colors;
+
+.modal {
+    &__container {
+        display: flex;
+        flex-direction: column;
+        height: fit-content;
+        width: fit-content;
+        background-color: colors.$white;
+        padding: 60px 120px;
+        border-radius: 40px;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+    }
+}
