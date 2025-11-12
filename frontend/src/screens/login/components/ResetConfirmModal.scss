@@ -1,0 +1,19 @@
+@use "@sass/colors" as colors;
+
+.reset_modal {
+    &__header {
+        color: colors.$blue-1;
+        margin-top: -40px;
+        align-self: center;
+    }
+
+    &__description {
+        align-self: center;
+        margin-bottom: 30px;
+    }
+
+    &__login_button {
+        width: 50%;
+        align-self: center;
+    }
+}
