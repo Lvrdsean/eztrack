@@ -4,7 +4,7 @@ import "./Button.scss";
 
 type ButtonProps = {
     type: ButtonType;
-    onClick: () => void;
+    onClick: (e?: React.MouseEvent<HTMLButtonElement>) => void | Promise<void>;
     children: ReactNode;
     className?: string;
 };
@@ -46,7 +46,7 @@ const Button: React.FC<ButtonProps> = ({
             className={getClassName()}
             onClick={(e) => {
                 e.preventDefault();
-                onClick();
+                if (onClick) onClick(e);
             }}
         >
             {children}
