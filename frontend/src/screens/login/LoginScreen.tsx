@@ -159,22 +159,19 @@ const LoginScreen = () => {
                             <input type="text" placeholder="Last Name" />
                         </div>
                         <div className="login__signup_field">
-                            <p>Email</p>
-                            <input type="email" placeholder="Email" />
+                            <p>Username</p>
+                            <input type="text" placeholder="Username" />
                         </div>
                         <div className="login__signup_field">
                             <p>Password</p>
                             <input type="password" placeholder="Password" />
                         </div>
                         <div className="login__signup_field">
-                            <p>Confirm Password</p>
-                            <input
-                                type="password"
-                                placeholder="Confirm Password"
-                            />
+                            <p>Position</p>
+                            <input type="text" placeholder="Position" />
                         </div>
                         <div className="login__signup_field">
-                            <p>Phone</p>
+                            <p>Phone Number</p>
                             <input type="tel" placeholder="Phone Number" />
                         </div>
                     </div>
