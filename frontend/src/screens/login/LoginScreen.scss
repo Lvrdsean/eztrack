@@ -32,6 +32,17 @@
         box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
     }
 
+    &__signup_modal {
+        display: flex;
+        flex-direction: column;
+        height: fit-content;
+        width: fit-content;
+        background-color: colors.$white;
+        padding: 60px 120px;
+        border-radius: 40px;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+    }
+
     &__forgot_header {
         color: colors.$blue-1;
         margin-top: -40px;
@@ -56,6 +67,24 @@
         flex-direction: column;
         margin-left: -40px;
         margin-right: -40px;
+    }
+
+    &__signup_svg {
+        align-self: center;
+    }
+
+    &__signup_input_container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 40px;
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+
+    &__signup_field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
     }
 
     &__forgot_password_button {
@@ -84,6 +113,52 @@
         flex-direction: column;
         align-items: center;
         margin-top: 20px;
+    }
+
+    &__signup_upload_container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 40px;
+        margin-bottom: 20px;
+    }
+
+    &__signup_upload_field {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    &__signup_button {
+        width: 50%;
+        align-self: center;
+    }
+
+    &__account_text {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    &__success_header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: colors.$blue-1;
+        margin-top: -40px;
+        align-self: center;
+    }
+
+    &__success_header_svg {
+        margin-bottom: -10px;
+    }
+
+    &__success_description {
+        align-self: center;
+        margin-bottom: 5px;
+
+        &--second_line {
+            text-align: center;
+            margin-bottom: 30px;
+        }
     }
 
     .error {

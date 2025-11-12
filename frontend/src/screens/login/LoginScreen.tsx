@@ -3,9 +3,11 @@ import "./LoginScreen.scss";
 import React, { useState } from "react";
 import { auth } from "../../lib/firebase";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import EzTrack from "../../assets/svg/EzTrack";
+import EzTrackLogo from "../../assets/svg/EzTrackLogo";
 import Button from "../../components/button/Button";
 import { ButtonType } from "../../types/Button";
+import Upload from "@/assets/svg/Upload";
+import EzTrackHeader from "@/assets/svg/EzTrackHeader";
 
 const LoginScreen = () => {
     const [email, setEmail] = useState("");
@@ -51,7 +53,7 @@ const LoginScreen = () => {
         <div className="login__screen">
             {activeModal === "login" && (
                 <div className="login__modal">
-                    <EzTrack />
+                    <EzTrackLogo />
                     <div className="login__input_container">
                         <p>Email</p>
                         <input
@@ -145,19 +147,102 @@ const LoginScreen = () => {
             )}
 
             {activeModal === "signup" && (
-                <div className="login__modal">
-                    <h2>Create an Account</h2>
-                    <input type="email" placeholder="Email" />
-                    <input type="password" placeholder="Password" />
-                    <input type="password" placeholder="Confirm Password" />
-                    <Button onClick={() => {}} type={ButtonType.PRIMARY_BLUE}>
+                <div className="login__signup_modal">
+                    <EzTrackLogo className="login__signup_svg" />
+                    <div className="login__signup_input_container">
+                        <div className="login__signup_field">
+                            <p>First Name</p>
+                            <input type="text" placeholder="First Name" />
+                        </div>
+                        <div className="login__signup_field">
+                            <p>Last Name</p>
+                            <input type="text" placeholder="Last Name" />
+                        </div>
+                        <div className="login__signup_field">
+                            <p>Email</p>
+                            <input type="email" placeholder="Email" />
+                        </div>
+                        <div className="login__signup_field">
+                            <p>Password</p>
+                            <input type="password" placeholder="Password" />
+                        </div>
+                        <div className="login__signup_field">
+                            <p>Confirm Password</p>
+                            <input
+                                type="password"
+                                placeholder="Confirm Password"
+                            />
+                        </div>
+                        <div className="login__signup_field">
+                            <p>Phone</p>
+                            <input type="tel" placeholder="Phone Number" />
+                        </div>
+                    </div>
+                    <div className="login__signup_upload_container">
+                        <div className="login__signup_upload_field">
+                            <p>Upload Resume</p>
+                            <Button
+                                className="login__signup_svg"
+                                onClick={() => {}}
+                                type={ButtonType.LINK}
+                            >
+                                <Upload />
+                            </Button>
+                            <Button onClick={() => {}} type={ButtonType.LINK}>
+                                Browse Files
+                            </Button>
+                        </div>
+
+                        <div className="login__signup_upload_field">
+                            <p>Upload Profile Picture</p>
+                            <Button
+                                className="login__signup_svg"
+                                onClick={() => {}}
+                                type={ButtonType.LINK}
+                            >
+                                <Upload />
+                            </Button>
+                            <Button onClick={() => {}} type={ButtonType.LINK}>
+                                Browse Files
+                            </Button>
+                        </div>
+                    </div>
+                    <Button
+                        className="login__signup_button"
+                        onClick={() => setActiveModal("success")}
+                        type={ButtonType.PRIMARY_BLUE}
+                    >
                         Sign Up
                     </Button>
+                    <p className="login__account_text">
+                        Already have an account?
+                    </p>
                     <Button
                         onClick={() => setActiveModal("login")}
                         type={ButtonType.LINK}
                     >
-                        Back to Login
+                        Login
+                    </Button>
+                </div>
+            )}
+            {activeModal === "success" && (
+                <div className="login__forgot_modal">
+                    <h1 className="login__success_header">
+                        Welcome to
+                        <EzTrackHeader className="login__success_header_svg" />
+                    </h1>
+                    <p className="login__success_description">
+                        You have successfully made an EZTrack account!
+                    </p>
+                    <p className="login__success_description--second_line">
+                        A confirmation email will be sent to you shortly.
+                    </p>
+                    <Button
+                        className="login__login_button--go_to"
+                        onClick={() => setActiveModal("login")}
+                        type={ButtonType.PRIMARY_BLUE}
+                    >
+                        Go to Login
                     </Button>
                 </div>
             )}
