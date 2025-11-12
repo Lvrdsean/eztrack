@@ -4,7 +4,7 @@ import "./Button.scss";
 
 type ButtonProps = {
     type: ButtonType;
-    onClick?: (e?: React.MouseEvent<HTMLButtonElement>) => void | Promise<void>;
+    onClick: (e?: React.MouseEvent<HTMLButtonElement>) => void | Promise<void>;
     children: ReactNode;
     className?: string;
 };
