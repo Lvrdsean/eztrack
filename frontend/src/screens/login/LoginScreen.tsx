@@ -51,7 +51,7 @@ const LoginScreen = () => {
 
     return (
         <div className="login__screen">
-            {activeModal === "login" && (
+            {activeModal === ModalType.LOGIN && (
                 <LoginModal
                     email={email}
                     password={password}
@@ -78,7 +78,7 @@ const LoginScreen = () => {
                 />
             )}
 
-            {activeModal === "signup" && (
+            {activeModal === ModalType.SIGNUP && (
                 <SignUpModal
                     onSuccess={() => setActiveModal(ModalType.SIGNUP_SUCCESS)}
                     onLogin={() => setActiveModal(ModalType.LOGIN)}
