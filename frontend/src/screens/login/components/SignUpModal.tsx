@@ -1,0 +1,96 @@
+import "./SignUpModal.scss";
+import Modal from "@/components/modal/Modal";
+import EzTrackLogo from "@/assets/svg/EzTrackLogo";
+import Button from "@/components/button/Button";
+import { ButtonType } from "@/types/Button";
+import Upload from "@/assets/svg/Upload";
+
+type SignUpModalProps = {
+    onSuccess: () => void;
+    onLogin: () => void;
+};
+
+const SignUpModal: React.FC<SignUpModalProps> = ({ onSuccess, onLogin }) => {
+    return (
+        <Modal>
+            <EzTrackLogo className="signup_modal__logo" />
+            <div className="signup_modal__input_container">
+                <div className="signup_modal__field">
+                    <p>First Name</p>
+                    <input type="text" placeholder="First Name" />
+                </div>
+                <div className="signup_modal__field">
+                    <p>Last Name</p>
+                    <input type="text" placeholder="Last Name" />
+                </div>
+                <div className="signup_modal__field">
+                    <p>Username</p>
+                    <input type="text" placeholder="Username" />
+                </div>
+                <div className="signup_modal__field">
+                    <p>Password</p>
+                    <input type="password" placeholder="Password" />
+                </div>
+                <div className="signup_modal__field">
+                    <p>Position</p>
+                    <input type="text" placeholder="Position" />
+                </div>
+                <div className="signup_modal__field">
+                    <p>Phone Number</p>
+                    <input type="tel" placeholder="Phone Number" />
+                </div>
+            </div>
+
+            <div className="signup_modal__upload_container">
+                <div className="signup_modal__field--upload">
+                    <p>Upload Resume</p>
+                    <Button
+                        className="signup_modal__upload"
+                        onClick={() => {}}
+                        type={ButtonType.LINK}
+                    >
+                        <Upload />
+                    </Button>
+                    <Button onClick={() => {}} type={ButtonType.LINK}>
+                        Browse Files
+                    </Button>
+                </div>
+
+                <div className="signup_modal__field--upload">
+                    <p>Upload Profile Picture</p>
+                    <Button
+                        className="signup_modal__upload"
+                        onClick={() => {}}
+                        type={ButtonType.LINK}
+                    >
+                        <Upload />
+                    </Button>
+                    <Button onClick={() => {}} type={ButtonType.LINK}>
+                        Browse Files
+                    </Button>
+                </div>
+            </div>
+
+            <Button
+                className="signup_modal__signup_button"
+                onClick={onSuccess}
+                type={ButtonType.PRIMARY_BLUE}
+            >
+                Sign Up
+            </Button>
+
+            {onLogin && (
+                <>
+                    <p className="signup_modal__account_text">
+                        Already have an account?
+                    </p>
+                    <Button onClick={onLogin} type={ButtonType.LINK}>
+                        Login
+                    </Button>
+                </>
+            )}
+        </Modal>
+    );
+};
+
+export default SignUpModal;

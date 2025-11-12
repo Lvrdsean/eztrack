@@ -1,8 +1,8 @@
-type EzTrackProps = {
+type EzTrackLogoProps = {
     className?: string;
 };
 
-const EzTrack: React.FC<EzTrackProps> = ({ className }) => {
+const EzTrackLogo: React.FC<EzTrackLogoProps> = ({ className }) => {
     return (
         <svg
             className={className}
@@ -48,4 +48,4 @@ const EzTrack: React.FC<EzTrackProps> = ({ className }) => {
     );
 };
 
-export default EzTrack;
+export default EzTrackLogo;
