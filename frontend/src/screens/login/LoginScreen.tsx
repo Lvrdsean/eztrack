@@ -17,8 +17,7 @@ const LoginScreen = () => {
     const [activeModal, setActiveModal] = useState<ModalType>(ModalType.LOGIN);
 
     // event handlers
-    const handleLogin = async (e: any) => {
-        e.preventDefault();
+    const handleLogin = async () => {
         try {
             // Sign in with Firebase
             const userCredential = await signInWithEmailAndPassword(
@@ -58,7 +57,7 @@ const LoginScreen = () => {
                     error={error}
                     setEmail={setEmail}
                     setPassword={setPassword}
-                    onLogin={handleLogin}
+                    onLogin={() => handleLogin()}
                     onForgot={() => setActiveModal(ModalType.FORGOT_PASSWORD)}
                     onSignup={() => setActiveModal(ModalType.SIGNUP)}
                 />
