@@ -10,7 +10,7 @@ type LoginModalProps = {
     error: string | null;
     setEmail: (v: string) => void;
     setPassword: (v: string) => void;
-    onLogin: (e: React.FormEvent) => void;
+    onLogin: () => void;
     onForgot: () => void;
     onSignup: () => void;
 };
@@ -56,7 +56,7 @@ const LoginModal: React.FC<LoginModalProps> = ({
             </div>
             <Button
                 className="login_modal__login_button"
-                onClick={() => handleLogin}
+                onClick={handleLogin}
                 type={ButtonType.PRIMARY_BLUE}
             >
                 Login
