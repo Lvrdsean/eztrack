@@ -1,22 +1,22 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import "./LoginScreen.scss";
-import React, { useState } from "react";
+import { useState } from "react";
+import { ModalType } from "@/types/Modal";
 import { auth } from "../../lib/firebase";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import EzTrackLogo from "../../assets/svg/EzTrackLogo";
-import Button from "../../components/button/Button";
-import { ButtonType } from "../../types/Button";
-import Upload from "@/assets/svg/Upload";
-import EzTrackHeader from "@/assets/svg/EzTrackHeader";
+import LoginModal from "@/screens/login/components/LoginModal";
+import ForgotPasswordModal from "@/screens/login/components/ForgotPasswordModal";
+import ResetConfirmModal from "@/screens/login/components/ResetConfirmModal";
+import SignUpModal from "@/screens/login/components/SignUpModal";
+import SignUpSuccessModal from "@/screens/login/components/SignUpSuccessModal";
 
 const LoginScreen = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState(null);
-    const [activeModal, setActiveModal] = useState<
-        "login" | "forgot" | "signup" | "reset" | "success"
-    >("login");
+    const [activeModal, setActiveModal] = useState<ModalType>(ModalType.LOGIN);
 
+    // event handlers
     const handleLogin = async (e: any) => {
         e.preventDefault();
         try {
@@ -52,196 +52,42 @@ const LoginScreen = () => {
     return (
         <div className="login__screen">
             {activeModal === "login" && (
-                <div className="login__modal">
-                    <EzTrackLogo />
-                    <div className="login__input_container">
-                        <p>Email</p>
-                        <input
-                            type="email"
-                            placeholder="Email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            required
-                        />
-                        <p>Password</p>
-                        <input
-                            type="password"
-                            placeholder="Password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            required
-                        />
-                        <Button
-                            className="login__forgot_password_button"
-                            onClick={() => setActiveModal("forgot")}
-                            type={ButtonType.LINK}
-                        >
-                            Forgot password?
-                        </Button>
-                        {error && <p className="error">{error}</p>}
-                    </div>
-                    <Button
-                        className="login__login_button"
-                        onClick={() => handleLogin}
-                        type={ButtonType.PRIMARY_BLUE}
-                    >
-                        Login
-                    </Button>
-                    <div className="login__account_container">
-                        <p>Don't have an account?</p>
-                        <Button
-                            onClick={() => setActiveModal("signup")}
-                            type={ButtonType.LINK}
-                        >
-                            Sign up
-                        </Button>
-                    </div>
-                </div>
+                <LoginModal
+                    email={email}
+                    password={password}
+                    error={error}
+                    setEmail={setEmail}
+                    setPassword={setPassword}
+                    onLogin={handleLogin}
+                    onForgot={() => setActiveModal(ModalType.FORGOT_PASSWORD)}
+                    onSignup={() => setActiveModal(ModalType.SIGNUP)}
+                />
             )}
 
-            {activeModal === "forgot" && (
-                <div className="login__forgot_modal">
-                    <h1 className="login__forgot_header">Forgot Password?</h1>
-                    <p className="login__forgot_description">
-                        Enter the email associated with your account to reset
-                        your password.
-                    </p>
-                    <div className="login__forgot_input_container">
-                        <input
-                            type="email"
-                            placeholder="Email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                        />
-                    </div>
-                    <Button
-                        className="login__send_link_button"
-                        onClick={() => {
-                            // only go to reset if email is non-empty
-                            if (email.trim() !== "") {
-                                setActiveModal("reset");
-                            }
-                        }}
-                        type={ButtonType.PRIMARY_BLUE}
-                    >
-                        Send Link
-                    </Button>
-                </div>
+            {activeModal === ModalType.FORGOT_PASSWORD && (
+                <ForgotPasswordModal
+                    email={email}
+                    setEmail={setEmail}
+                    onSendLink={() => setActiveModal(ModalType.RESET_CONFIRM)}
+                />
             )}
 
-            {activeModal === "reset" && (
-                <div className="login__forgot_modal">
-                    <h1 className="login__forgot_header">Forgot Password?</h1>
-                    <p className="login__forgot_description">
-                        A link to reset your password has been sent to your
-                        email.
-                    </p>
-                    <Button
-                        className="login__login_button--go_to"
-                        onClick={() => setActiveModal("login")}
-                        type={ButtonType.PRIMARY_BLUE}
-                    >
-                        Go to Login
-                    </Button>
-                </div>
+            {activeModal === ModalType.RESET_CONFIRM && (
+                <ResetConfirmModal
+                    onLogin={() => setActiveModal(ModalType.LOGIN)}
+                />
             )}
 
             {activeModal === "signup" && (
-                <div className="login__signup_modal">
-                    <EzTrackLogo className="login__signup_svg" />
-                    <div className="login__signup_input_container">
-                        <div className="login__signup_field">
-                            <p>First Name</p>
-                            <input type="text" placeholder="First Name" />
-                        </div>
-                        <div className="login__signup_field">
-                            <p>Last Name</p>
-                            <input type="text" placeholder="Last Name" />
-                        </div>
-                        <div className="login__signup_field">
-                            <p>Username</p>
-                            <input type="text" placeholder="Username" />
-                        </div>
-                        <div className="login__signup_field">
-                            <p>Password</p>
-                            <input type="password" placeholder="Password" />
-                        </div>
-                        <div className="login__signup_field">
-                            <p>Position</p>
-                            <input type="text" placeholder="Position" />
-                        </div>
-                        <div className="login__signup_field">
-                            <p>Phone Number</p>
-                            <input type="tel" placeholder="Phone Number" />
-                        </div>
-                    </div>
-                    <div className="login__signup_upload_container">
-                        <div className="login__signup_upload_field">
-                            <p>Upload Resume</p>
-                            <Button
-                                className="login__signup_svg"
-                                onClick={() => {}}
-                                type={ButtonType.LINK}
-                            >
-                                <Upload />
-                            </Button>
-                            <Button onClick={() => {}} type={ButtonType.LINK}>
-                                Browse Files
-                            </Button>
-                        </div>
-
-                        <div className="login__signup_upload_field">
-                            <p>Upload Profile Picture</p>
-                            <Button
-                                className="login__signup_svg"
-                                onClick={() => {}}
-                                type={ButtonType.LINK}
-                            >
-                                <Upload />
-                            </Button>
-                            <Button onClick={() => {}} type={ButtonType.LINK}>
-                                Browse Files
-                            </Button>
-                        </div>
-                    </div>
-                    <Button
-                        className="login__signup_button"
-                        onClick={() => setActiveModal("success")}
-                        type={ButtonType.PRIMARY_BLUE}
-                    >
-                        Sign Up
-                    </Button>
-                    <p className="login__account_text">
-                        Already have an account?
-                    </p>
-                    <Button
-                        onClick={() => setActiveModal("login")}
-                        type={ButtonType.LINK}
-                    >
-                        Login
-                    </Button>
-                </div>
+                <SignUpModal
+                    onSuccess={() => setActiveModal(ModalType.SIGNUP_SUCCESS)}
+                    onLogin={() => setActiveModal(ModalType.LOGIN)}
+                />
             )}
-            {activeModal === "success" && (
-                <div className="login__forgot_modal">
-                    <h1 className="login__success_header">
-                        Welcome to
-                        <EzTrackHeader className="login__success_header_svg" />
-                    </h1>
-                    <p className="login__success_description">
-                        You have successfully made an EZTrack account!
-                    </p>
-                    <p className="login__success_description--second_line">
-                        A confirmation email will be sent to you shortly.
-                    </p>
-                    <Button
-                        className="login__login_button--go_to"
-                        onClick={() => setActiveModal("login")}
-                        type={ButtonType.PRIMARY_BLUE}
-                    >
-                        Go to Login
-                    </Button>
-                </div>
+            {activeModal === ModalType.SIGNUP_SUCCESS && (
+                <SignUpSuccessModal
+                    onLogin={() => setActiveModal(ModalType.LOGIN)}
+                />
             )}
         </div>
     );
