@@ -1,10 +1,10 @@
 // src/services/AuthService.ts
-import { signInWithEmailAndPassword } from "firebase/auth";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, UserCredential } from "firebase/auth";
 import { auth } from "../lib/firebase";
 
 class AuthService {
+  private auth = getAuth();
   static async login(email: string, password: string) {
-
 
     const userCredential = await signInWithEmailAndPassword(auth, email, password);
     const user = userCredential.user;
@@ -26,7 +26,12 @@ class AuthService {
     return { user, data };
   }
 
-  // static async signup(...) {}
+  static async signUpWithEmail(email: string, password: string): Promise<UserCredential> {
+    // Firebase API call to create a new user with email/password
+    return await createUserWithEmailAndPassword(auth, email, password);
+  } 
+
+
   // static async logout() {}
 
 

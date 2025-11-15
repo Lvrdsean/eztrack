@@ -8,12 +8,41 @@ import ForgotPasswordModal from "@/screens/login/components/ForgotPasswordModal"
 import ResetConfirmModal from "@/screens/login/components/ResetConfirmModal";
 import SignUpModal from "@/screens/login/components/SignUpModal";
 import SignUpSuccessModal from "@/screens/login/components/SignUpSuccessModal";
+import { updateProfile } from "firebase/auth";
 
 const LoginScreen = () => {
+
+    const [firstName, setFirstName] = useState("");
+    const [lastName, setLastName] = useState("");
+    const name = `${firstName} ${lastName}`.trim();
+
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+
+    const [position, setPosition] = useState("");
+    const [phoneNumber, setPhoneNumber] = useState("");
+
     const [error, setError] = useState(null);
-    const [activeModal, setActiveModal] = useState<ModalType>(ModalType.LOGIN);
+    // const [activeModal, setActiveModal] = useState<ModalType>(ModalType.LOGIN);
+    const [activeModal, setActiveModal] = useState<ModalType>(ModalType.SIGNUP);
+
+    const profileSetters = {
+      setFirstName,
+      setLastName,
+      setEmail,
+      setPassword,
+      setPosition,
+      setPhoneNumber
+    };
+
+    const profileValues = {
+      firstName,
+      lastName, 
+      email,
+      password,
+      position,
+      phoneNumber
+    };
 
     const handleLogin = async () => {
     try {
@@ -25,6 +54,44 @@ const LoginScreen = () => {
         setError(err.message);
     }
     };
+
+    const handleSignUp = async () => {
+
+      // Client-side validation (e.g., ensure email looks valid, password meets criteria)
+      if (!email || !password) {
+        // show error: fields required
+        return;
+      }
+
+      try{
+         // Create user in Firebase Auth
+        const userCredential = await AuthService.signUpWithEmail(email, password);
+        const user = userCredential.user;
+        // Optionally update display name in Firebase Auth profile
+        if (user && name) {
+          await updateProfile(user, { displayName: name });
+        }
+        // Get Firebase ID token of the newly signed-in user
+        const idToken = user && (await user.getIdToken());
+        // Send token (and other info) to backend to create user in DB
+        await fetch("/api/signup", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${idToken}`
+          },
+          body: JSON.stringify({ name })
+        });
+
+        // On success, show success modal
+        setActiveModal(ModalType.SIGNUP_SUCCESS)
+      } catch (err: any) {
+        console.error("Sign Up error:", err);
+        setError(err.message);
+      } 
+
+    };
+
 
     return (
         <div className="login__screen">
@@ -57,7 +124,9 @@ const LoginScreen = () => {
 
             {activeModal === ModalType.SIGNUP && (
                 <SignUpModal
-                    onSuccess={() => setActiveModal(ModalType.SIGNUP_SUCCESS)}
+                    setters={profileSetters}
+                    values={profileValues}
+                    onSuccess={() => handleSignUp()}
                     onLogin={() => setActiveModal(ModalType.LOGIN)}
                 />
             )}

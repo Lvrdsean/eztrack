@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import "./SignUpModal.scss";
 import Modal from "@/components/modal/Modal";
 import EzTrackLogo from "@/assets/svg/EzTrackLogo";
@@ -6,11 +7,27 @@ import { ButtonType } from "@/types/Button";
 import Upload from "@/assets/svg/Upload";
 
 type SignUpModalProps = {
+    setters: {
+        setFirstName: (value: string) => void;
+        setLastName: (value: string) => void;
+        setEmail: (value: string) => void;
+        setPassword: (value: string) => void;
+        setPosition: (value: string) => void;
+        setPhoneNumber: (value: string) => void;
+    };
+    values: {
+        firstName: string;
+        lastName: string;
+        email: string;
+        password: string;
+        position: string;
+        phoneNumber: string;
+    };
     onSuccess: () => void;
     onLogin: () => void;
 };
 
-const SignUpModal: React.FC<SignUpModalProps> = ({ onSuccess, onLogin }) => {
+const SignUpModal: React.FC<SignUpModalProps> = ({ setters, values, onSuccess, onLogin }) => {
     return (
         <Modal>
             <EzTrackLogo className="signup_modal__logo" />
