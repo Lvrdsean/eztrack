@@ -1,10 +1,16 @@
 CREATE TABLE users (
   id SERIAL PRIMARY KEY,
+  firebase_uid VARCHAR(128) UNIQUE,
   first_name VARCHAR(100),
   last_name VARCHAR(100),
-  username VARCHAR(100) UNIQUE NOT NULL,
-  password VARCHAR(200) NOT NULL,
-  profile_picture VARCHAR(255)
+  email VARCHAR(254) UNIQUE NOT NULL,
+  password VARCHAR(200),
+  profile_picture VARCHAR(255),
+  phone_number VARCHAR(20),
+  position VARCHAR(100),
+  role VARCHAR(50) DEFAULT 'user',
+  created_at TIMESTAMPTZ DEFAULT now(),
+  updated_at TIMESTAMPTZ DEFAULT now()
 );
 
 CREATE TABLE resumes (
