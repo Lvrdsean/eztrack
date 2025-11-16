@@ -39,27 +39,57 @@ const SignUpModal: React.FC<SignUpModalProps> = ({
             <div className="signup_modal__input_container">
                 <div className="signup_modal__field">
                     <p>First Name</p>
-                    <input type="text" placeholder="First Name" />
+                    <input 
+                        type="text" 
+                        placeholder="First Name"
+                        value={values.firstName}
+                        onChange={(e) => setters.setFirstName(e.target.value)} 
+                    />
                 </div>
                 <div className="signup_modal__field">
                     <p>Last Name</p>
-                    <input type="text" placeholder="Last Name" />
+                    <input 
+                        type="text" 
+                        placeholder="Last Name" 
+                        value={values.lastName}
+                        onChange={(e) => setters.setLastName(e.target.value)}
+                    />
                 </div>
                 <div className="signup_modal__field">
-                    <p>Username</p>
-                    <input type="text" placeholder="Username" />
+                    <p>Email</p>
+                    <input 
+                        type="text" 
+                        placeholder="Email" 
+                        value={values.email}
+                        onChange={(e) => setters.setEmail(e.target.value)}
+                    />
                 </div>
                 <div className="signup_modal__field">
                     <p>Password</p>
-                    <input type="password" placeholder="Password" />
+                    <input 
+                        type="password" 
+                        placeholder="Password" 
+                        value={values.password}
+                        onChange={(e) => setters.setPassword(e.target.value)}
+                    />
                 </div>
                 <div className="signup_modal__field">
                     <p>Position</p>
-                    <input type="text" placeholder="Position" />
+                    <input 
+                        type="text" 
+                        placeholder="Position" 
+                        value={values.position}
+                        onChange={(e) => setters.setPosition(e.target.value)}
+                    />
                 </div>
                 <div className="signup_modal__field">
                     <p>Phone Number</p>
-                    <input type="tel" placeholder="Phone Number" />
+                    <input 
+                        type="tel" 
+                        placeholder="Phone Number" 
+                        value={values.phoneNumber}
+                        onChange={(e) => setters.setPhoneNumber(e.target.value)}
+                    />
                 </div>
             </div>
 
@@ -73,7 +103,10 @@ const SignUpModal: React.FC<SignUpModalProps> = ({
                     >
                         <Upload />
                     </Button>
-                    <Button onClick={() => {}} type={ButtonType.LINK}>
+                    <Button 
+                        onClick={() => {}} 
+                        type={ButtonType.LINK}
+                    >
                         Browse Files
                     </Button>
                 </div>
