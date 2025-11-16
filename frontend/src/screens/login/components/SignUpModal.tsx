@@ -27,7 +27,12 @@ type SignUpModalProps = {
     onLogin: () => void;
 };
 
-const SignUpModal: React.FC<SignUpModalProps> = ({ setters, values, onSuccess, onLogin }) => {
+const SignUpModal: React.FC<SignUpModalProps> = ({ 
+    setters, 
+    values, 
+    onSuccess: handleSignUp, 
+    onLogin 
+}) => {
     return (
         <Modal>
             <EzTrackLogo className="signup_modal__logo" />
@@ -90,7 +95,7 @@ const SignUpModal: React.FC<SignUpModalProps> = ({ setters, values, onSuccess, o
 
             <Button
                 className="signup_modal__signup_button"
-                onClick={onSuccess}
+                onClick={handleSignUp}
                 type={ButtonType.PRIMARY_BLUE}
             >
                 Sign Up

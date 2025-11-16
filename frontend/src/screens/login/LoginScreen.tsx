@@ -58,10 +58,10 @@ const LoginScreen = () => {
     const handleSignUp = async () => {
 
       // Client-side validation (e.g., ensure email looks valid, password meets criteria)
-      if (!email || !password) {
-        // show error: fields required
-        return;
-      }
+    //   if (!email || !password) {
+    //     // show error: fields required
+    //     return;
+    //   }
 
       try{
          // Create user in Firebase Auth
