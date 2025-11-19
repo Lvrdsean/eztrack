@@ -32,6 +32,9 @@ const Button: React.FC<ButtonProps> = ({
             case ButtonType.LINK:
                 newClassName += " button--link";
                 break;
+            case ButtonType.TRANSPARENT:
+                newClassName += " button--transparent";
+                break;
         }
 
         if (className) {

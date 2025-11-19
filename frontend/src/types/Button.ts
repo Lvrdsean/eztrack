@@ -3,4 +3,5 @@ export enum ButtonType {
     SECONDARY,
     PRIMARY_BLUE,
     LINK,
+    TRANSPARENT,
 }
