@@ -1,14 +1,13 @@
 import "./ProfileModal.scss";
 import { useState } from "react";
 import Modal from "@/components/modal/Modal";
-import ProfileIcon from "@/assets/svg/ProfileIcon";
 import Button from "@/components/button/Button";
 import { ButtonType } from "@/types/Button";
-import Upload from "@/assets/svg/Upload";
 import Mail from "@/assets/svg/Mail";
 import Phone from "@/assets/svg/Phone";
 import Plus from "@/assets/svg/Plus";
 import Eye from "@/assets/svg/Eye";
+import Profile from "@/components/navbar/components/Profile";
 
 type ProfileModalProps = {
     onClose: () => void;
@@ -25,13 +24,7 @@ const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
             outsideClickClose={true}
             onClose={onClose}
         >
-            <div className="profile_modal__profile">
-                <h1 className="profile_modal__header">Your Profile</h1>
-                <ProfileIcon className="profile_modal__profile_pic" />
-                <Button onClick={() => {}} type={ButtonType.TRANSPARENT}>
-                    <Upload />
-                </Button>
-            </div>
+            <Profile uploadOnClick={() => {}} />
             <div className="profile_modal__info">
                 <h1 className="profile_modal__name">John Doe</h1>
                 <h2 className="profile_modal__position">Software Engineer</h2>
