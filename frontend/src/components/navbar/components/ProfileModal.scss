@@ -65,48 +65,6 @@
         color: colors.$gray-90;
     }
 
-    &__resume_top_table {
-        display: grid;
-        grid-template-columns: 175px 1fr;
-        align-items: center;
-        border-top-left-radius: 10px;
-        border-top-right-radius: 10px;
-        border-width: 1px;
-        border-bottom: 0px;
-        border-style: solid;
-        border-color: colors.$gray-60;
-        padding: 10px 15px;
-        margin-left: -80px;
-        margin-right: -80px;
-    }
-
-    &__resume_mid_table {
-        display: grid;
-        grid-template-columns: 175px 1fr;
-        align-items: center;
-        border-width: 1px;
-        border-bottom: 0px;
-        border-style: solid;
-        border-color: colors.$gray-60;
-        padding: 10px 15px;
-        margin-left: -80px;
-        margin-right: -80px;
-    }
-
-    &__resume_bottom_table {
-        display: grid;
-        grid-template-columns: 175px 1fr;
-        align-items: center;
-        border-bottom-left-radius: 10px;
-        border-bottom-right-radius: 10px;
-        border-width: 1px;
-        border-style: solid;
-        border-color: colors.$gray-60;
-        padding: 10px 15px;
-        margin-left: -80px;
-        margin-right: -80px;
-    }
-
     &__credentials {
         display: flex;
         flex-direction: column;
@@ -117,34 +75,6 @@
         flex-direction: row;
         align-items: center;
         gap: 10px;
-    }
-
-    &__credentials_top_table {
-        display: grid;
-        grid-template-columns: 1.25fr 1fr 1fr 0.5fr;
-        align-items: center;
-        border-top-left-radius: 10px;
-        border-top-right-radius: 10px;
-        border-width: 1px;
-        border-bottom: 0px;
-        border-style: solid;
-        border-color: colors.$gray-60;
-        padding: 10px 15px;
-        margin-left: -80px;
-        margin-right: -80px;
-    }
-
-    &__credentials_mid_table {
-        display: grid;
-        grid-template-columns: 1.25fr 1fr 1fr 0.5fr;
-        align-items: center;
-        border-width: 1px;
-        border-bottom: 0px;
-        border-style: solid;
-        border-color: colors.$gray-60;
-        padding: 10px 15px;
-        margin-left: -80px;
-        margin-right: -80px;
     }
 
     &__link_button {
@@ -169,21 +99,6 @@
         padding: 0;
         width: 60%;
         min-width: 0;
-        text-overflow: ellipsis;
-    }
-
-    &__credentials_bottom_table {
-        display: grid;
-        grid-template-columns: 1.25fr 1fr 1fr 0.5fr;
-        align-items: center;
-        border-bottom-left-radius: 10px;
-        border-bottom-right-radius: 10px;
-        border-width: 1px;
-        border-style: solid;
-        border-color: colors.$gray-60;
-        padding: 10px 15px;
-        margin-left: -80px;
-        margin-right: -80px;
     }
 
     &__add_credentials {
@@ -210,47 +125,5 @@
     &__archived {
         display: flex;
         flex-direction: column;
-    }
-
-    &__archived_top_table {
-        display: grid;
-        grid-template-columns: 175px 1fr;
-        align-items: center;
-        border-top-left-radius: 10px;
-        border-top-right-radius: 10px;
-        border-width: 1px;
-        border-bottom: 0px;
-        border-style: solid;
-        border-color: colors.$gray-60;
-        padding: 10px 15px;
-        margin-left: -80px;
-        margin-right: -80px;
-    }
-
-    &__archived_mid_table {
-        display: grid;
-        grid-template-columns: 175px 1fr;
-        align-items: center;
-        border-width: 1px;
-        border-bottom: 0px;
-        border-style: solid;
-        border-color: colors.$gray-60;
-        padding: 10px 15px;
-        margin-left: -80px;
-        margin-right: -80px;
-    }
-
-    &__archived_bottom_table {
-        display: grid;
-        grid-template-columns: 175px 1fr;
-        align-items: center;
-        border-bottom-left-radius: 10px;
-        border-bottom-right-radius: 10px;
-        border-width: 1px;
-        border-style: solid;
-        border-color: colors.$gray-60;
-        padding: 10px 15px;
-        margin-left: -80px;
-        margin-right: -80px;
     }
 }

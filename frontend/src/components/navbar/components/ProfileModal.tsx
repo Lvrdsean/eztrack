@@ -7,6 +7,8 @@ import Plus from "@/assets/svg/Plus";
 import Eye from "@/assets/svg/Eye";
 import Profile from "@/components/navbar/components/Profile";
 import Info from "@/components/navbar/components/Info";
+import Table from "@/components/navbar/components/Table";
+import { TableRow, TableType } from "@/types/Table";
 
 type ProfileModalProps = {
     onClose: () => void;
@@ -28,26 +30,26 @@ const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
             <div className="profile_modal__content">
                 <div className="profile_modal__resumes">
                     <h2 className="profile_modal__title">Resumes</h2>
-                    <div className="profile_modal__resume_top_table">
+                    <Table type={TableType.RESUME} row={TableRow.TOP}>
                         <p className="profile_modal__table_title">Date</p>
                         <p className="profile_modal__table_title">File Name</p>
-                    </div>
-                    <div className="profile_modal__resume_mid_table">
+                    </Table>
+                    <Table type={TableType.RESUME} row={TableRow.MIDDLE}>
                         <p className="profile_modal__table_content">
-                            01/01/2023
+                            01/24/2023
                         </p>
                         <p className="profile_modal__table_content">
-                            resume.pdf
+                            John_Doe_Resume.pdf
                         </p>
-                    </div>
-                    <div className="profile_modal__resume_bottom_table">
+                    </Table>
+                    <Table type={TableType.RESUME} row={TableRow.BOTTOM}>
                         <p className="profile_modal__table_content">
-                            01/01/2023
+                            05/16/2024
                         </p>
                         <p className="profile_modal__table_content">
-                            resume.pdf
+                            Doe_Jane_Resume.pdf
                         </p>
-                    </div>
+                    </Table>
                 </div>
                 <div className="profile_modal__credentials">
                     <div className="profile_modal__credentials_title_container">
@@ -61,7 +63,7 @@ const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
                             <Plus />
                         </Button>
                     </div>
-                    <div className="profile_modal__credentials_top_table">
+                    <Table type={TableType.CREDENTIAL} row={TableRow.TOP}>
                         <p className="profile_modal__table_title">
                             Company Name
                         </p>
@@ -70,14 +72,12 @@ const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
                         <p className="profile_modal__table_title">
                             Log in Link
                         </p>
-                    </div>
-                    <div className="profile_modal__credentials_mid_table">
+                    </Table>
+                    <Table type={TableType.CREDENTIAL} row={TableRow.MIDDLE}>
                         <p className="profile_modal__table_content">
                             Starbucks
                         </p>
-                        <p className="profile_modal__table_content">
-                            resume.pdf
-                        </p>
+                        <p className="profile_modal__table_content">john_doe</p>
                         <div className="profile_modal__password_container">
                             <input
                                 className="profile_modal__password"
@@ -99,14 +99,12 @@ const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
                         >
                             Link
                         </Button>
-                    </div>
-                    <div className="profile_modal__credentials_bottom_table">
+                    </Table>
+                    <Table type={TableType.CREDENTIAL} row={TableRow.BOTTOM}>
                         <p className="profile_modal__table_content">
                             The Walt Disney Company
                         </p>
-                        <p className="profile_modal__table_content">
-                            resume.pdf
-                        </p>
+                        <p className="profile_modal__table_content">jane_doe</p>
                         <div className="profile_modal__password_container">
                             <input
                                 className="profile_modal__password"
@@ -128,7 +126,7 @@ const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
                         >
                             Link
                         </Button>
-                    </div>
+                    </Table>
                 </div>
                 {isAddCredentialClick && (
                     <div className="profile_modal__add_credentials">
@@ -157,28 +155,28 @@ const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
                     <h2 className="profile_modal__title">
                         Archived Applications
                     </h2>
-                    <div className="profile_modal__archived_top_table">
+                    <Table type={TableType.ARCHIVED} row={TableRow.TOP}>
                         <p className="profile_modal__table_title">Date</p>
                         <p className="profile_modal__table_title">
                             Application Name
                         </p>
-                    </div>
-                    <div className="profile_modal__archived_mid_table">
+                    </Table>
+                    <Table type={TableType.ARCHIVED} row={TableRow.MIDDLE}>
                         <p className="profile_modal__table_content">
-                            01/01/2023
+                            09/30/2018
                         </p>
                         <p className="profile_modal__table_content">
                             Buzzfeed - Associate Software Engineer
                         </p>
-                    </div>
-                    <div className="profile_modal__archived_bottom_table">
+                    </Table>
+                    <Table type={TableType.ARCHIVED} row={TableRow.BOTTOM}>
                         <p className="profile_modal__table_content">
-                            01/01/2023
+                            04/17/2019
                         </p>
                         <p className="profile_modal__table_content">
                             Airbnb - Fullstack Engineer
                         </p>
-                    </div>
+                    </Table>
                 </div>
             </div>
         </Modal>
