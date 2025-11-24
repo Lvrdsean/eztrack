@@ -4,7 +4,6 @@ CREATE TABLE users (
   first_name VARCHAR(100),
   last_name VARCHAR(100),
   email VARCHAR(254) UNIQUE NOT NULL,
-  password VARCHAR(200),
   profile_picture VARCHAR(255),
   phone_number VARCHAR(20),
   position VARCHAR(100),

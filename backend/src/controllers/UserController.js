@@ -1,4 +1,4 @@
-import pool from "../db/connect.js";
+import pool from "../config/db.js";
 
 export const getUsers = async (req, res) => {
   try {

@@ -1,4 +1,6 @@
 import express from "express";
+import pool from "../config/db.js";
+import admin from "../config/firebaseAdmin.js"; 
 import { getUsers, createUser } from "../controllers/UserController.js";
 import { authenticateToken } from "../middleware/authenticateToken.js";
 
@@ -37,13 +39,23 @@ router.post('/signup', async (req, res) => {
 
     // Verify the token via Firebase Admin SDK
     const decoded = await admin.auth().verifyIdToken(idToken);
+    
     // Token is valid and not expired if we got here:contentReference[oaicite:6]{index=6}. `decoded` contains the user's uid and info.
     const firebaseUid = decoded.uid;
     const email = decoded.email;
-    const name = req.body.name;  // name sent from frontend
+
+    // Values sent by frontend during signup
+    const {
+      first_name,
+      last_name,
+      position,
+      phone_number,
+      profile_picture, // optional: can be URL or local path
+      resume           // optional: can be URL or local path
+    } = req.body;
 
     // Use a database client (e.g., PostgreSQL) to find or create the user
-    const client = await db.connect();
+    const client = await pool.connect();
     try {
       // Check if a user with this Firebase UID already exists
       const result = await client.query('SELECT id FROM users WHERE firebase_uid = $1', [firebaseUid]);
@@ -53,23 +65,56 @@ router.post('/signup', async (req, res) => {
         userId = result.rows[0].id;
       } else {
         // Create new user record in the database
-        const insertResult = await client.query(
-          `INSERT INTO users (firebase_uid, email, name, role) 
-           VALUES ($1, $2, $3, $4) RETURNING id`,
-          [firebaseUid, email, name || null, 'user']  // default role as 'user'
-        );
+        const insertQuery = `
+          INSERT INTO users (
+            firebase_uid, email, first_name, last_name,
+            position, phone_number
+          ) 
+          VALUES ($1, $2, $3, $4, $5, $6)
+          ON CONFLICT (email) DO NOTHING 
+          RETURNING id, firebase_uid, email, first_name, last_name;
+        `;
+
+        const values = [
+          firebaseUid,
+          email,
+          first_name,
+          last_name,
+          position,
+          phone_number,
+          // profile_picture || null,
+          // resume || null
+        ];
+
+        const insertResult = await client.query(insertQuery, values);
         userId = insertResult.rows[0].id;
+        if (result.rows.length > 0) {
+          // Insert successful – new user created
+          const newUser = result.rows[0];
+          return res.status(201).json({ user: newUser });
+        } else {
+          // No rows inserted, meaning the email already existed (conflict occurred)
+          // You can decide to fetch the existing user or simply inform the client.
+          return res.status(200).json({ message: "User already exists", email: email });
+        }
       }
       // Optionally, you might generate a session or JWT for your app here, but if you rely on Firebase ID tokens for auth, it may not be necessary.
-      return res.status(200).json({ success: true, userId });
+      // return res.status(200).json({ success: true, userId });
     } finally {
       client.release();
     }
 
   } catch (err) {
     console.error('Error in /api/signup:', err);
+    // Check for unique violation error code (23505 is unique_violation in Postgres)
+    if (err.code === '23505') {
+      // Handle duplicate key error (just in case we didn't use ON CONFLICT or a different unique constraint fired)
+      return res.status(409).json({ error: "Email already registered" });
+    }
     return res.status(500).send('Internal Server Error');
   }
+
+
 });
 
 

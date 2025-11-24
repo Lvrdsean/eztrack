@@ -73,14 +73,22 @@ const LoginScreen = () => {
         }
         // Get Firebase ID token of the newly signed-in user
         const idToken = user && (await user.getIdToken());
+
+        //TODO: Issue is with backend call here
         // Send token (and other info) to backend to create user in DB
-        await fetch("/api/signup", {
+        await fetch("http://localhost:5050/api/users/signup", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             "Authorization": `Bearer ${idToken}`
           },
-          body: JSON.stringify({ name })
+          body: JSON.stringify({
+            firstName,
+            lastName,
+            position,
+            phoneNumber,
+            email,
+          }),
         });
 
         // On success, show success modal
