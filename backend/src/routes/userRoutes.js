@@ -46,11 +46,11 @@ router.post('/signup', async (req, res) => {
 
     // Values sent by frontend during signup
     const {
-      first_name,
-      last_name,
+      firstName: first_name,
+      lastName: last_name,
       position,
-      phone_number,
-      profile_picture, // optional: can be URL or local path
+      phoneNumber: phone_number,
+      profilePicture: profile_picture, // optional: can be URL or local path
       resume           // optional: can be URL or local path
     } = req.body;
 
@@ -74,7 +74,6 @@ router.post('/signup', async (req, res) => {
           ON CONFLICT (email) DO NOTHING 
           RETURNING id, firebase_uid, email, first_name, last_name;
         `;
-
         const values = [
           firebaseUid,
           email,

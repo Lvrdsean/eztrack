@@ -5,14 +5,28 @@ import { ButtonType } from "@/types/Button";
 import EzTrackHeader from "@/assets/svg/EzTrackHeader";
 import ProfileIcon from "@/assets/svg/ProfileIcon";
 import ProfileModal from "@/components/navbar/components/ProfileModal";
+import AuthService from "@/services/AuthService";
+import { useNavigate } from "react-router-dom";
 
 const Navbar: React.FC = () => {
     // state
     const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
+    const navigate = useNavigate();
 
     // event handlers
     const handleRefresh = () => {
         window.location.reload();
+    };
+
+    const handleLogout = async () => {
+        try{
+            // Call AuthService to log out
+            await AuthService.logout();
+            // Redirect to login
+            navigate("/");
+        } catch (error) {
+            console.error("Logout error:", error);
+        } 
     };
 
     return (
@@ -32,7 +46,7 @@ const Navbar: React.FC = () => {
                     </div>
                     <Button
                         className="navbar__logout_button"
-                        onClick={() => {}}
+                        onClick={() => handleLogout()}
                         type={ButtonType.TRANSPARENT}
                     >
                         Log out

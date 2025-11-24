@@ -9,8 +9,11 @@ import ResetConfirmModal from "@/screens/login/components/ResetConfirmModal";
 import SignUpModal from "@/screens/login/components/SignUpModal";
 import SignUpSuccessModal from "@/screens/login/components/SignUpSuccessModal";
 import { updateProfile } from "firebase/auth";
+import { useNavigate } from "react-router-dom";
 
 const LoginScreen = () => {
+
+    const navigate = useNavigate();
 
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
@@ -23,8 +26,7 @@ const LoginScreen = () => {
     const [phoneNumber, setPhoneNumber] = useState("");
 
     const [error, setError] = useState(null);
-    // const [activeModal, setActiveModal] = useState<ModalType>(ModalType.LOGIN);
-    const [activeModal, setActiveModal] = useState<ModalType>(ModalType.SIGNUP);
+    const [activeModal, setActiveModal] = useState<ModalType>(ModalType.LOGIN);
 
     const profileSetters = {
       setFirstName,
@@ -49,6 +51,7 @@ const LoginScreen = () => {
         const { user, data } = await AuthService.login(email, password);
         console.log("Firebase user:", user);
         console.log("Backend response:", data);
+        navigate("/dashboard");
     } catch (err: any) {
         console.error("Login error:", err);
         setError(err.message);
@@ -74,7 +77,6 @@ const LoginScreen = () => {
         // Get Firebase ID token of the newly signed-in user
         const idToken = user && (await user.getIdToken());
 
-        //TODO: Issue is with backend call here
         // Send token (and other info) to backend to create user in DB
         await fetch("http://localhost:5050/api/users/signup", {
           method: "POST",
