@@ -1,0 +1,13 @@
+@use "@sass/colors" as colors;
+
+.profile_modal {
+    &__container {
+        width: 50%;
+    }
+
+    &__content {
+        display: grid;
+        grid-template-rows: auto auto auto auto;
+        gap: 20px;
+    }
+}

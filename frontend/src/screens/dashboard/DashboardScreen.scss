@@ -1,0 +1,11 @@
+@use "@sass/colors" as colors;
+
+.dashboard {
+    &__screen {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        background: colors.$gray-30;
+    }
+}

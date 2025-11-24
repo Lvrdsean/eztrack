@@ -1,0 +1,59 @@
+@use "@sass/colors" as colors;
+
+@mixin default {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    border-width: 1px;
+    border-bottom: 0px;
+    border-style: solid;
+    border-color: colors.$gray-60;
+    padding: 10px 15px;
+    margin-left: -80px;
+    margin-right: -80px;
+}
+
+@mixin top {
+    @include default;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+@mixin bottom {
+    @include default;
+    border-bottom: 1px solid colors.$gray-60;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.table {
+    &--resume_top {
+        @include top;
+        grid-template-columns: 175px 1fr;
+    }
+
+    &--resume_middle {
+        @include default;
+        grid-template-columns: 175px 1fr;
+    }
+
+    &--resume_bottom {
+        @include bottom;
+        grid-template-columns: 175px 1fr;
+    }
+
+    &--credential_top {
+        @include top;
+        grid-template-columns: 1.25fr 1fr 1fr 0.5fr;
+    }
+
+    &--credential_middle {
+        @include default;
+        grid-template-columns: 1.25fr 1fr 1fr 0.5fr;
+    }
+
+    &--credential_bottom {
+        @include bottom;
+        grid-template-columns: 1.25fr 1fr 1fr 0.5fr;
+    }
+}

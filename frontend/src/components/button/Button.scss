@@ -49,11 +49,17 @@
         color: colors.$link-blue;
         background: transparent;
         font-size: 14px;
-
         padding: 0px;
 
         &:hover {
             text-decoration: underline;
         }
+    }
+
+    &--transparent {
+        color: colors.$blue-1;
+        background: transparent;
+        font-size: 14px;
+        padding: 0px;
     }
 }

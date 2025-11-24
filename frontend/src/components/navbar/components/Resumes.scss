@@ -1,0 +1,26 @@
+@use "@sass/colors" as colors;
+
+.resumes {
+    &__container {
+        display: flex;
+        flex-direction: column;
+        margin-top: 15px;
+    }
+
+    &__header {
+        font-size: 24px;
+        font-weight: 510;
+        margin-left: -80px;
+    }
+
+    &__label {
+        font-size: 16px;
+        font-weight: 510;
+    }
+
+    &__content {
+        font-size: 16px;
+        font-weight: 400;
+        color: colors.$gray-90;
+    }
+}
