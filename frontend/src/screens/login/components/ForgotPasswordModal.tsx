@@ -12,14 +12,8 @@ type ForgotPasswordModalProps = {
 const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
     email,
     setEmail,
-    onSendLink,
+    onSendLink: handleReset
 }) => {
-    // event handlers
-    const handleSendLink = () => {
-        if (email.trim() !== "") {
-            onSendLink();
-        }
-    };
 
     return (
         <Modal>
@@ -38,7 +32,7 @@ const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
             </div>
             <Button
                 className="forgot_modal__send_link_button"
-                onClick={handleSendLink}
+                onClick={handleReset}
                 type={ButtonType.PRIMARY_BLUE}
             >
                 Send Link

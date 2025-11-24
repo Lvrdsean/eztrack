@@ -102,6 +102,16 @@ const LoginScreen = () => {
 
     };
 
+    const handleReset = async (email: any) => {
+    try {
+      await AuthService.resetPassword(email);
+      setActiveModal(ModalType.RESET_CONFIRM) 
+    } catch (err: any) {
+        console.error("Reset Password error:", err);
+        setError(err.message);
+    }
+    };
+
 
     return (
         <div className="login__screen">
@@ -122,7 +132,7 @@ const LoginScreen = () => {
                 <ForgotPasswordModal
                     email={email}
                     setEmail={setEmail}
-                    onSendLink={() => setActiveModal(ModalType.RESET_CONFIRM)}
+                    onSendLink={() => handleReset(email)}
                 />
             )}
 

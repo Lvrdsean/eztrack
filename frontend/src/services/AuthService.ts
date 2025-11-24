@@ -1,5 +1,6 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 // src/services/AuthService.ts
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, UserCredential, signOut } from "firebase/auth";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, UserCredential, signOut, sendPasswordResetEmail } from "firebase/auth";
 import { auth } from "../lib/firebase";
 
 class AuthService {
@@ -33,6 +34,14 @@ class AuthService {
 
   static async logout() {
     return await signOut(auth);
+  }
+
+  static async resetPassword(email: string) {
+    sendPasswordResetEmail(auth, email).then(() => {
+      console.log("Password reset email sent");
+    }).catch((error: any) => {
+      console.error("Error sending password reset email:", error);
+    });
   }
 
 }
