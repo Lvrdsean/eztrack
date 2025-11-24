@@ -1,5 +1,5 @@
 // src/services/AuthService.ts
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, UserCredential } from "firebase/auth";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, UserCredential, signOut } from "firebase/auth";
 import { auth } from "../lib/firebase";
 
 class AuthService {
@@ -27,17 +27,14 @@ class AuthService {
   }
 
   static async signUpWithEmail(email: string, password: string): Promise<UserCredential> {
-   
     // TODO: Call this in back end instead. Remove password from user table. Firebase for Signup but email references to profile
     // Firebase API call to create a new user with email/password
     return await createUserWithEmailAndPassword(auth, email, password);
-} 
+  } 
 
-
-  // static async logout() {}
-
-
-
+  static async logout() {
+    await signOut(auth);
+  }
 
 }
 
