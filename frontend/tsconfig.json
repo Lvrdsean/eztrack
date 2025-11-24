@@ -15,8 +15,7 @@
         "skipLibCheck": true,
         "forceConsistentCasingInFileNames": true,
         "strict": true,
-        "types": ["node"],
-        "ignoreDeprecations": "6.0"
+        "types": ["node"]
     },
     "include": ["next-env.d.ts", "src", "**/*.ts", "**/*.tsx"],
     "exclude": ["node_modules"]
