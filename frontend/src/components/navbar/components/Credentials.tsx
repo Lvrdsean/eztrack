@@ -6,6 +6,7 @@ import Button from "@/components/button/Button";
 import { ButtonType } from "@/types/Button";
 import Plus from "@/assets/svg/Plus";
 import Eye from "@/assets/svg/Eye";
+import Input from "@/components/input/Input";
 
 type CredentialsProps = {
     companyName?: string;
@@ -99,18 +100,9 @@ const Credentials: React.FC<CredentialsProps> = ({
             </div>
             {isAddCredentialClick && (
                 <div className="credentials__add_credentials_container">
-                    <div className="credentials__field">
-                        <p>Company Name</p>
-                        <input type="text" placeholder="Company Name" />
-                    </div>
-                    <div className="credentials__field">
-                        <p>Username</p>
-                        <input type="text" placeholder="Username" />
-                    </div>
-                    <div className="credentials__field">
-                        <p>Password</p>
-                        <input type="password" placeholder="Password" />
-                    </div>
+                    <Input label="Company Name" placeholder="Company Name" />
+                    <Input label="Username" placeholder="Username" />
+                    <Input label="Password" placeholder="Password" isPassword />
                     <Button
                         className="credentials__add_credentials_button"
                         onClick={() => {}}
