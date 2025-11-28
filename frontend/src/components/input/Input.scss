@@ -1,0 +1,33 @@
+@use "@sass/colors" as colors;
+
+.input {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    color: colors.$black;
+    width: 100%;
+    position: relative;
+
+    label {
+        margin-bottom: 8px;
+        font-weight: 510;
+        white-space: nowrap;
+    }
+
+    input {
+        width: 100%;
+        outline: none;
+        padding: 10px 12px;
+        border: 1px solid colors.$gray-70;
+        border-radius: 8px;
+        background: colors.$white;
+
+        &::placeholder {
+            color: colors.$gray-70;
+        }
+
+        &:focus {
+            border: 1px solid colors.$blue-1;
+        }
+    }
+}
