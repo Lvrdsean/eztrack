@@ -3,26 +3,41 @@ import "./Input.scss";
 type InputProps = {
     className?: string;
     label?: string;
+    type: React.InputHTMLAttributes<HTMLInputElement>["type"];
     placeholder?: string;
     value?: string;
-    isPassword?: boolean;
+    onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+    isRequired?: boolean;
 };
 
 const Input: React.FC<InputProps> = ({
     className,
     label,
+    type = "text",
     placeholder,
     value,
-    isPassword,
+    onChange,
+    isRequired,
 }) => {
     return (
         <div className={`input ${className}`}>
             <label>{label}</label>
-            <input
-                type={isPassword ? "password" : "text"}
-                placeholder={placeholder}
-                value={value}
-            />
+            {isRequired ? (
+                <input
+                    type={type}
+                    placeholder={placeholder}
+                    value={value}
+                    onChange={onChange}
+                    required
+                />
+            ) : (
+                <input
+                    type={type}
+                    placeholder={placeholder}
+                    value={value}
+                    onChange={onChange}
+                />
+            )}
         </div>
     );
 };
