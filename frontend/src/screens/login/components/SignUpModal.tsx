@@ -4,6 +4,7 @@ import EzTrackLogo from "@/assets/svg/EzTrackLogo";
 import Button from "@/components/button/Button";
 import { ButtonType } from "@/types/Button";
 import Upload from "@/assets/svg/Upload";
+import Input from "@/components/input/Input";
 
 type SignUpModalProps = {
     onSuccess: () => void;
@@ -12,37 +13,48 @@ type SignUpModalProps = {
 
 const SignUpModal: React.FC<SignUpModalProps> = ({ onSuccess, onLogin }) => {
     return (
-        <Modal>
+        <Modal className="signup_modal">
             <EzTrackLogo className="signup_modal__logo" />
             <div className="signup_modal__input_container">
-                <div className="signup_modal__field">
-                    <p>First Name</p>
-                    <input type="text" placeholder="First Name" />
-                </div>
-                <div className="signup_modal__field">
-                    <p>Last Name</p>
-                    <input type="text" placeholder="Last Name" />
-                </div>
-                <div className="signup_modal__field">
-                    <p>Username</p>
-                    <input type="text" placeholder="Username" />
-                </div>
-                <div className="signup_modal__field">
-                    <p>Password</p>
-                    <input type="password" placeholder="Password" />
-                </div>
-                <div className="signup_modal__field">
-                    <p>Position</p>
-                    <input type="text" placeholder="Position" />
-                </div>
-                <div className="signup_modal__field">
-                    <p>Phone Number</p>
-                    <input type="tel" placeholder="Phone Number" />
-                </div>
+                <Input
+                    className="signup_modal__input"
+                    label="First Name"
+                    type="text"
+                    placeholder="First Name"
+                />
+                <Input
+                    className="signup_modal__input"
+                    label="Last Name"
+                    type="text"
+                    placeholder="Last Name"
+                />
+                <Input
+                    className="signup_modal__input"
+                    label="Username"
+                    type="text"
+                    placeholder="Username"
+                />
+                <Input
+                    className="signup_modal__input"
+                    label="Password"
+                    type="password"
+                    placeholder="Password"
+                />
+                <Input
+                    className="signup_modal__input"
+                    label="Position"
+                    type="text"
+                    placeholder="Position"
+                />
+                <Input
+                    className="signup_modal__input"
+                    label="Phone Number"
+                    type="tel"
+                    placeholder="Phone Number"
+                />
             </div>
-
             <div className="signup_modal__upload_container">
-                <div className="signup_modal__field--upload">
+                <div className="signup_modal__field">
                     <p>Upload Resume</p>
                     <Button
                         className="signup_modal__upload"
@@ -55,8 +67,7 @@ const SignUpModal: React.FC<SignUpModalProps> = ({ onSuccess, onLogin }) => {
                         Browse Files
                     </Button>
                 </div>
-
-                <div className="signup_modal__field--upload">
+                <div className="signup_modal__field">
                     <p>Upload Profile Picture</p>
                     <Button
                         className="signup_modal__upload"
@@ -70,7 +81,6 @@ const SignUpModal: React.FC<SignUpModalProps> = ({ onSuccess, onLogin }) => {
                     </Button>
                 </div>
             </div>
-
             <Button
                 className="signup_modal__signup_button"
                 onClick={onSuccess}
@@ -78,7 +88,6 @@ const SignUpModal: React.FC<SignUpModalProps> = ({ onSuccess, onLogin }) => {
             >
                 Sign Up
             </Button>
-
             {onLogin && (
                 <>
                     <p className="signup_modal__account_text">

@@ -100,9 +100,21 @@ const Credentials: React.FC<CredentialsProps> = ({
             </div>
             {isAddCredentialClick && (
                 <div className="credentials__add_credentials_container">
-                    <Input label="Company Name" placeholder="Company Name" />
-                    <Input label="Username" placeholder="Username" />
-                    <Input label="Password" placeholder="Password" isPassword />
+                    <Input
+                        label="Company Name"
+                        type="text"
+                        placeholder="Company Name"
+                    />
+                    <Input
+                        label="Username"
+                        type="text"
+                        placeholder="Username"
+                    />
+                    <Input
+                        label="Password"
+                        type="password"
+                        placeholder="Password"
+                    />
                     <Button
                         className="credentials__add_credentials_button"
                         onClick={() => {}}
