@@ -14,35 +14,26 @@ const Table: React.FC<TableProps> = ({ type, row, children, className }) => {
     const getClassName = () => {
         let newClassName = "table";
 
+        const appendRowClass = (prefix: string) => {
+            if (row === TableRow.TOP) newClassName += ` ${prefix}_top`;
+            else if (row === TableRow.MIDDLE)
+                newClassName += ` ${prefix}_middle`;
+            else if (row === TableRow.BOTTOM)
+                newClassName += ` ${prefix}_bottom`;
+        };
+
         switch (type) {
             case TableType.RESUME:
-                if (row === TableRow.TOP) {
-                    newClassName += " table--resume_top";
-                } else if (row === TableRow.MIDDLE) {
-                    newClassName += " table--resume_middle";
-                } else if (row === TableRow.BOTTOM) {
-                    newClassName += " table--resume_bottom";
-                }
+                appendRowClass("table--resume");
                 break;
             case TableType.CREDENTIAL:
-                if (row === TableRow.TOP) {
-                    newClassName += " table--credential_top";
-                } else if (row === TableRow.MIDDLE) {
-                    newClassName += " table--credential_middle";
-                } else if (row === TableRow.BOTTOM) {
-                    newClassName += " table--credential_bottom";
-                }
+                appendRowClass("table--credential");
                 break;
             case TableType.ARCHIVED:
-                if (row === TableRow.TOP) {
-                    newClassName += " table--resume_top";
-                } else if (row === TableRow.MIDDLE) {
-                    newClassName += " table--resume_middle";
-                } else if (row === TableRow.BOTTOM) {
-                    newClassName += " table--resume_bottom";
-                }
+                appendRowClass("table--resume");
                 break;
-            default:
+            default: // TableType.DEFAULT
+                appendRowClass("table--default");
                 break;
         }
 
