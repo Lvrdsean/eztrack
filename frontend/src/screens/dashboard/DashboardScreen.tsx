@@ -1,4 +1,4 @@
-import Table from "@/components/navbar/components/Table";
+import Table from "@/components/table/Table";
 import "./DashboardScreen.scss";
 import Navbar from "@/components/navbar/Navbar";
 import { TableRow, TableType } from "@/types/Table";
