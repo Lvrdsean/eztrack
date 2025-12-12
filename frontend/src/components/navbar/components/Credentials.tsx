@@ -118,7 +118,7 @@ const Credentials: React.FC<CredentialsProps> = ({
                     <Button
                         className="credentials__add_credentials_button"
                         onClick={() => {}}
-                        type={ButtonType.PRIMARY_BLUE}
+                        type={ButtonType.BLUE}
                     >
                         Add
                     </Button>

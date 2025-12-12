@@ -60,7 +60,7 @@ const LoginModal: React.FC<LoginModalProps> = ({
             <Button
                 className="login_modal__login_button"
                 onClick={() => handleLogin}
-                type={ButtonType.PRIMARY_BLUE}
+                type={ButtonType.BLUE}
             >
                 Login
             </Button>

@@ -40,7 +40,7 @@ const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
             <Button
                 className="forgot_modal__send_link_button"
                 onClick={handleSendLink}
-                type={ButtonType.PRIMARY_BLUE}
+                type={ButtonType.BLUE}
             >
                 Send Link
             </Button>

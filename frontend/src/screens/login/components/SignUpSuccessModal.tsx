@@ -24,7 +24,7 @@ const SignUpSuccessModal: React.FC<SignUpSuccessModalProps> = ({ onLogin }) => {
             <Button
                 className="success_modal__login_button"
                 onClick={onLogin}
-                type={ButtonType.PRIMARY_BLUE}
+                type={ButtonType.BLUE}
             >
                 Go to Login
             </Button>
