@@ -23,11 +23,20 @@ const Button: React.FC<ButtonProps> = ({
             case ButtonType.PRIMARY:
                 newClassName += " button--primary";
                 break;
+            case ButtonType.BLUE:
+                newClassName += " button--blue";
+                break;
+            case ButtonType.ALTERNATE_BLUE:
+                newClassName += " button--alternate_blue";
+                break;
+            case ButtonType.GRAY:
+                newClassName += " button--gray";
+                break;
+            case ButtonType.INDIGO:
+                newClassName += " button--indigo";
+                break;
             case ButtonType.SECONDARY:
                 newClassName += " button--secondary";
-                break;
-            case ButtonType.PRIMARY_BLUE:
-                newClassName += " button--primary_blue";
                 break;
             case ButtonType.LINK:
                 newClassName += " button--link";
