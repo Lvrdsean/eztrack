@@ -142,14 +142,11 @@ const DashboardScreen = () => {
                 </div>
                 <div className="dashboard__right">
                     <div className="dashboard__buttons">
-                        <Button
-                            type={ButtonType.PRIMARY_BLUE}
-                            onClick={() => {}}
-                        >
+                        <Button type={ButtonType.BLUE} onClick={() => {}}>
                             Add Application
                         </Button>
                         <Button
-                            type={ButtonType.PRIMARY_BLUE}
+                            type={ButtonType.BLUE}
                             onClick={() => setShowFilters(!showFilters)}
                         >
                             <Filter />
@@ -158,39 +155,27 @@ const DashboardScreen = () => {
                     {showFilters && (
                         <div className="dashboard__filters">
                             <Button
-                                type={ButtonType.PRIMARY}
+                                type={ButtonType.ALTERNATE_BLUE}
                                 onClick={() => {}}
                             >
                                 Date
                             </Button>
-                            <Button
-                                type={ButtonType.PRIMARY}
-                                onClick={() => {}}
-                            >
+                            <Button type={ButtonType.GRAY} onClick={() => {}}>
                                 Company Name
                             </Button>
-                            <Button
-                                type={ButtonType.PRIMARY}
-                                onClick={() => {}}
-                            >
+                            <Button type={ButtonType.INDIGO} onClick={() => {}}>
                                 Position
                             </Button>
                             <Button
-                                type={ButtonType.PRIMARY}
+                                type={ButtonType.ALTERNATE_BLUE}
                                 onClick={() => {}}
                             >
                                 Location
                             </Button>
-                            <Button
-                                type={ButtonType.PRIMARY}
-                                onClick={() => {}}
-                            >
+                            <Button type={ButtonType.GRAY} onClick={() => {}}>
                                 Salary
                             </Button>
-                            <Button
-                                type={ButtonType.PRIMARY}
-                                onClick={() => {}}
-                            >
+                            <Button type={ButtonType.INDIGO} onClick={() => {}}>
                                 Status
                             </Button>
                         </div>
