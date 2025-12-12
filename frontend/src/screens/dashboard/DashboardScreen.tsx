@@ -8,11 +8,16 @@ import Filter from "@/assets/svg/Filter";
 import { useState } from "react";
 import Arrow from "@/assets/svg/Arrow";
 import { dashboardTableData } from "@/types/DashboardTableData";
+import { ModalType } from "@/types/Modal";
+import AddApplicationModal from "@/screens/dashboard/components/AddApplicationModal";
+import AddApplicationSuccessModal from "@/screens/dashboard/components/AddApplicationSuccessModal";
 
 const DashboardScreen = () => {
     // state
     const [showFilters, setShowFilters] = useState(false);
     const [activePage, setActivePage] = useState(1);
+    const [jobLink, setJobLink] = useState("");
+    const [activeModal, setActiveModal] = useState<ModalType | null>(null);
 
     // constants
     const ROWS_PER_PAGE = 13; // change to smaller number to see across pages
@@ -31,6 +36,22 @@ const DashboardScreen = () => {
         <div className="dashboard__screen">
             <Navbar />
             <div className="dashboard__container">
+                {activeModal === ModalType.ADD_APPLICATION && (
+                    <AddApplicationModal
+                        jobLink={jobLink}
+                        setJobLink={setJobLink}
+                        onSuccess={() =>
+                            setActiveModal(ModalType.ADD_APPLICATION_SUCCESS)
+                        }
+                        onClose={() => setActiveModal(null)}
+                    />
+                )}
+
+                {activeModal === ModalType.ADD_APPLICATION_SUCCESS && (
+                    <AddApplicationSuccessModal
+                        onClose={() => setActiveModal(null)}
+                    />
+                )}
                 <div className="dashboard__left">
                     <Table type={TableType.DEFAULT} row={TableRow.TOP}>
                         <p className="resumes__label">Date</p>
@@ -97,7 +118,12 @@ const DashboardScreen = () => {
                 </div>
                 <div className="dashboard__right">
                     <div className="dashboard__buttons">
-                        <Button type={ButtonType.BLUE} onClick={() => {}}>
+                        <Button
+                            type={ButtonType.BLUE}
+                            onClick={() =>
+                                setActiveModal(ModalType.ADD_APPLICATION)
+                            }
+                        >
                             Add Application
                         </Button>
                         <Button
