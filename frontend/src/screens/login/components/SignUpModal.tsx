@@ -5,6 +5,7 @@ import EzTrackLogo from "@/assets/svg/EzTrackLogo";
 import Button from "@/components/button/Button";
 import { ButtonType } from "@/types/Button";
 import Upload from "@/assets/svg/Upload";
+import Input from "@/components/input/Input";
 
 type SignUpModalProps = {
     setters: {
@@ -34,67 +35,60 @@ const SignUpModal: React.FC<SignUpModalProps> = ({
     onLogin 
 }) => {
     return (
-        <Modal>
+        <Modal className="signup_modal">
             <EzTrackLogo className="signup_modal__logo" />
             <div className="signup_modal__input_container">
-                <div className="signup_modal__field">
-                    <p>First Name</p>
-                    <input 
-                        type="text" 
-                        placeholder="First Name"
-                        value={values.firstName}
-                        onChange={(e) => setters.setFirstName(e.target.value)} 
-                    />
-                </div>
-                <div className="signup_modal__field">
-                    <p>Last Name</p>
-                    <input 
-                        type="text" 
-                        placeholder="Last Name" 
-                        value={values.lastName}
-                        onChange={(e) => setters.setLastName(e.target.value)}
-                    />
-                </div>
-                <div className="signup_modal__field">
-                    <p>Email</p>
-                    <input 
-                        type="text" 
-                        placeholder="Email" 
-                        value={values.email}
-                        onChange={(e) => setters.setEmail(e.target.value)}
-                    />
-                </div>
-                <div className="signup_modal__field">
-                    <p>Password</p>
-                    <input 
-                        type="password" 
-                        placeholder="Password" 
-                        value={values.password}
-                        onChange={(e) => setters.setPassword(e.target.value)}
-                    />
-                </div>
-                <div className="signup_modal__field">
-                    <p>Position</p>
-                    <input 
-                        type="text" 
-                        placeholder="Position" 
-                        value={values.position}
-                        onChange={(e) => setters.setPosition(e.target.value)}
-                    />
-                </div>
-                <div className="signup_modal__field">
-                    <p>Phone Number</p>
-                    <input 
-                        type="tel" 
-                        placeholder="Phone Number" 
-                        value={values.phoneNumber}
-                        onChange={(e) => setters.setPhoneNumber(e.target.value)}
-                    />
-                </div>
+                <Input
+                    className="signup_modal__input"
+                    label="First Name"
+                    type="text"
+                    placeholder="First Name"
+                    value={values.firstName}
+                    onChange={(e) => setters.setFirstName(e.target.value)}
+                />
+                <Input
+                    className="signup_modal__input"
+                    label="Last Name"
+                    type="text"
+                    placeholder="Last Name"
+                    value={values.lastName}
+                    onChange={(e) => setters.setLastName(e.target.value)}
+                />
+                <Input
+                    className="signup_modal__input"
+                    label="Email"
+                    type="text"
+                    placeholder="Email"
+                    value={values.email}
+                    onChange={(e) => setters.setEmail(e.target.value)}
+                />
+                <Input
+                    className="signup_modal__input"
+                    label="Password"
+                    type="password"
+                    placeholder="Password"
+                    value={values.password}
+                    onChange={(e) => setters.setPassword(e.target.value)}
+                />
+                <Input
+                    className="signup_modal__input"
+                    label="Position"
+                    type="text"
+                    placeholder="Position"
+                    value={values.position}
+                    onChange={(e) => setters.setPosition(e.target.value)}
+                />
+                <Input
+                    className="signup_modal__input"
+                    label="Phone Number"
+                    type="tel"
+                    placeholder="Phone Number"
+                    value={values.phoneNumber}
+                    onChange={(e) => setters.setPhoneNumber(e.target.value)}
+                />
             </div>
-
             <div className="signup_modal__upload_container">
-                <div className="signup_modal__field--upload">
+                <div className="signup_modal__field">
                     <p>Upload Resume</p>
                     <Button
                         className="signup_modal__upload"
@@ -110,8 +104,7 @@ const SignUpModal: React.FC<SignUpModalProps> = ({
                         Browse Files
                     </Button>
                 </div>
-
-                <div className="signup_modal__field--upload">
+                <div className="signup_modal__field">
                     <p>Upload Profile Picture</p>
                     <Button
                         className="signup_modal__upload"
@@ -125,15 +118,13 @@ const SignUpModal: React.FC<SignUpModalProps> = ({
                     </Button>
                 </div>
             </div>
-
             <Button
                 className="signup_modal__signup_button"
                 onClick={handleSignUp}
-                type={ButtonType.PRIMARY_BLUE}
+                type={ButtonType.BLUE}
             >
                 Sign Up
             </Button>
-
             {onLogin && (
                 <>
                     <p className="signup_modal__account_text">

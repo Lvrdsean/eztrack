@@ -1,6 +1,7 @@
 import "./LoginModal.scss";
 import Modal from "@/components/modal/Modal";
 import EzTrackLogo from "@/assets/svg/EzTrackLogo";
+import Input from "@/components/input/Input";
 import Button from "@/components/button/Button";
 import { ButtonType } from "@/types/Button";
 
@@ -29,21 +30,23 @@ const LoginModal: React.FC<LoginModalProps> = ({
         <Modal>
             <EzTrackLogo />
             <div className="login_modal__input_container">
-                <p>Email</p>
-                <input
+                <Input
+                    className="login_modal__input"
+                    label="Email"
                     type="email"
                     placeholder="Email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    required
+                    isRequired
                 />
-                <p>Password</p>
-                <input
+                <Input
+                    className="login_modal__input"
+                    label="Password"
                     type="password"
                     placeholder="Password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    required
+                    isRequired
                 />
                 <Button
                     className="login_modal__forgot_password_button"
@@ -57,7 +60,7 @@ const LoginModal: React.FC<LoginModalProps> = ({
             <Button
                 className="login_modal__login_button"
                 onClick={handleLogin}
-                type={ButtonType.PRIMARY_BLUE}
+                type={ButtonType.BLUE}
             >
                 Login
             </Button>

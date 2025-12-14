@@ -1,8 +1,9 @@
 @use "@sass/colors" as colors;
 
-@mixin default {
+@mixin rca_default {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    background-color: colors.$white;
     align-items: center;
     border-width: 1px;
     border-bottom: 0px;
@@ -11,6 +12,32 @@
     padding: 10px 15px;
     margin-left: -80px;
     margin-right: -80px;
+}
+
+@mixin rca_top {
+    @include rca_default;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+@mixin rca_bottom {
+    @include rca_default;
+    border-bottom: 1px solid colors.$gray-60;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+@mixin default {
+    display: grid;
+    grid-template-columns: 0.5fr 1fr 1fr 0.8fr 0.5fr 0.3fr;
+    background-color: colors.$white;
+    align-items: center;
+    border-width: 1px;
+    border-bottom: 0px;
+    border-style: solid;
+    border-color: colors.$gray-60;
+    padding: 15px 15px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 @mixin top {
@@ -28,32 +55,44 @@
 
 .table {
     &--resume_top {
-        @include top;
+        @include rca_top;
         grid-template-columns: 175px 1fr;
     }
 
     &--resume_middle {
-        @include default;
+        @include rca_default;
         grid-template-columns: 175px 1fr;
     }
 
     &--resume_bottom {
-        @include bottom;
+        @include rca_bottom;
         grid-template-columns: 175px 1fr;
     }
 
     &--credential_top {
-        @include top;
+        @include rca_top;
         grid-template-columns: 1.25fr 1fr 1fr 0.5fr;
     }
 
     &--credential_middle {
-        @include default;
+        @include rca_default;
         grid-template-columns: 1.25fr 1fr 1fr 0.5fr;
     }
 
     &--credential_bottom {
-        @include bottom;
+        @include rca_bottom;
         grid-template-columns: 1.25fr 1fr 1fr 0.5fr;
+    }
+
+    &--default_top {
+        @include top;
+    }
+
+    &--default_middle {
+        @include default;
+    }
+
+    &--default_bottom {
+        @include bottom;
     }
 }

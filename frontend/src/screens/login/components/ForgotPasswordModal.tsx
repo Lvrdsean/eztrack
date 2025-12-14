@@ -1,5 +1,6 @@
 import "./ForgotPasswordModal.scss";
 import Modal from "@/components/modal/Modal";
+import Input from "@/components/input/Input";
 import Button from "@/components/button/Button";
 import { ButtonType } from "@/types/Button";
 
@@ -23,7 +24,7 @@ const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
                 password.
             </p>
             <div className="forgot_modal__input_container">
-                <input
+                <Input
                     type="email"
                     placeholder="Email"
                     value={email}
@@ -33,7 +34,7 @@ const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
             <Button
                 className="forgot_modal__send_link_button"
                 onClick={handleReset}
-                type={ButtonType.PRIMARY_BLUE}
+                type={ButtonType.BLUE}
             >
                 Send Link
             </Button>

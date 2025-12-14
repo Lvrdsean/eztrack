@@ -17,7 +17,7 @@ const ResetConfirmModal: React.FC<ResetConfirmModalProps> = ({ onLogin }) => {
             <Button
                 className="reset_modal__login_button"
                 onClick={onLogin}
-                type={ButtonType.PRIMARY_BLUE}
+                type={ButtonType.BLUE}
             >
                 Go to Login
             </Button>

@@ -1,5 +1,5 @@
 import "./Resumes.scss";
-import Table from "@/components/navbar/components/Table";
+import Table from "@/components/table/Table";
 import { TableType, TableRow } from "@/types/Table";
 
 type ResumesProps = {
