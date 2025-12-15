@@ -13,9 +13,9 @@ app.use(express.json());
 app.get("/", (req, res) => res.send("Backend API is running!"));
 
 // API routes
+app.use("/profile", userRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/users/data/profile", userRoutes);
-app.use("/profile", userRoutes);
 
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));

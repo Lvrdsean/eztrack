@@ -276,6 +276,77 @@ router.post("/credentials", authenticateToken, async (req, res) => {
   }
 });
 
+router.put("/resumes", authenticateToken, async (req, res) => {
+  try {
+    const firebaseUid = req.user?.uid;
+    if (!firebaseUid) return res.status(401).json({ error: "Missing uid" });
 
+    const userId = await getUserIdByFirebaseUid(pool, firebaseUid);
+    if (!userId) return res.status(404).json({ error: "User not found" });
+
+    const { fileBase64, filename, mimeType } = req.body;
+    if (!fileBase64) return res.status(400).json({ error: "Missing fileBase64" });
+
+    const buffer = Buffer.from(fileBase64, "base64");
+
+    const { rows } = await pool.query(
+      `INSERT INTO resumes (user_id, resume_name, resume_bytes, resume_mime)
+       VALUES ($1, $2, $3, $4)
+       RETURNING id, resume_name, date`,
+      [userId, filename, buffer, mimeType || "application/pdf"]
+    );
+
+    const resumeId = rows[0].id;
+
+    await pool.query(
+      `UPDATE resumes SET resume_link = $1 WHERE id = $2`,
+      [`/resumes/${resumeId}/file`, resumeId]
+    );
+
+    res.status(201).json(rows[0]);
+  } catch (err) {
+    console.error("[PUT /resumes]", err);
+    res.status(500).json({ error: "Server error" });
+  }
+});
+
+router.get("/resumes", authenticateToken, async (req, res) => {
+  const firebaseUid = req.user?.uid;
+  const userId = await getUserIdByFirebaseUid(pool, firebaseUid);
+
+  const { rows } = await pool.query(
+    `SELECT id, resume_name, resume_link, date
+     FROM resumes
+     WHERE user_id = $1
+     ORDER BY date DESC`,
+    [userId]
+  );
+
+  res.json(rows);
+});
+
+router.get("/resumes/:id/file", authenticateToken, async (req, res) => {
+  const firebaseUid = req.user?.uid;
+  const userId = await getUserIdByFirebaseUid(pool, firebaseUid);
+
+  const resumeId = Number(req.params.id);
+
+  const { rows } = await pool.query(
+    `SELECT resume_bytes, resume_mime, resume_name
+     FROM resumes
+     WHERE id = $1 AND user_id = $2`,
+    [resumeId, userId]
+  );
+
+  if (!rows.length) return res.sendStatus(404);
+
+  res.setHeader("Content-Type", rows[0].resume_mime || "application/pdf");
+  res.setHeader(
+    "Content-Disposition",
+    `inline; filename="${rows[0].resume_name}"`
+  );
+
+  res.send(rows[0].resume_bytes);
+});
 
 export default router;

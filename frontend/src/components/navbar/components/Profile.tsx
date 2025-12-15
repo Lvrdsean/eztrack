@@ -74,13 +74,6 @@ const Profile = () => {
     
     }
 
-    // const onFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    //     const file = e.target.files?.[0];
-    //     if (!file) return; // user cancelled
-
-    //     await uploadProfilePic(file);
-    // };
-
     return (
         <div className="profile__container">
             {picUrl ? <img src={picUrl} alt="Profile" /> : <ProfileIcon className="profile__pfp" />}
