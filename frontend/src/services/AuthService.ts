@@ -2,6 +2,7 @@
 // src/services/AuthService.ts
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, UserCredential, signOut, sendPasswordResetEmail } from "firebase/auth";
 import { auth } from "../lib/firebase";
+import { fileToBase64 } from "@/utils/Converter";
 
 class AuthService {
   private auth = getAuth();
@@ -43,6 +44,44 @@ class AuthService {
       console.error("Error sending password reset email:", error);
     });
   }
+
+  static async uploadProfilePic(file:any) {
+    const user = auth.currentUser;
+    if (!user) throw new Error("Not signed in");
+
+    const token = await user.getIdToken();
+    const imageBase64 = await fileToBase64(file);
+
+    const res = await fetch(`http://localhost:5050/profile/picture`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        imageBase64,
+        mimeType: file.type, // recommended if you added mime column
+      }),
+    });
+
+    if (!res.ok) throw new Error("Upload failed");
+  }
+
+  static async fetchProfilePicBlobUrl() {
+    const user = auth.currentUser;
+    if (!user) return null;
+
+    const token = await user.getIdToken();
+    const res = await fetch(`http://localhost:5050/profile/picture`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+
+    if (!res.ok) return null;
+
+    const blob = await res.blob();
+    return URL.createObjectURL(blob);
+  }
+
 
 }
 

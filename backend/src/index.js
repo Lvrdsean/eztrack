@@ -17,5 +17,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/users/data/profile", userRoutes);
 app.use("/api/users/profile", userRoutes);
 
+app.use(express.json({ limit: "10mb" }));
+
 const PORT = process.env.PORT || 5050;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

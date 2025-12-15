@@ -1,18 +1,94 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-unused-expressions */
 import "./Profile.scss";
 import ProfileIcon from "@/assets/svg/ProfileIcon";
 import Button from "@/components/button/Button";
 import { ButtonType } from "@/types/Button";
 import Upload from "@/assets/svg/Upload";
+import { useEffect, useRef, useState } from "react";
+import AuthService from "@/services/AuthService";
+import { auth } from "@/lib/firebase";
+import { fileToBase64 } from "@/utils/Converter";
 
-type ProfileProps = {
-    uploadOnClick: () => void;
-};
+const Profile = () => {
 
-const Profile: React.FC<ProfileProps> = ({ uploadOnClick }) => {
+    const [picUrl, setPicUrl] = useState<string | null>(null);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        let active = true;
+        (async () => {
+            const url = await AuthService.fetchProfilePicBlobUrl();
+            if (active) setPicUrl(url);
+        })();
+        return () => { active = false; };
+    }, []);
+
+    const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+    const handlePickFile = (e?: React.MouseEvent<HTMLButtonElement>) => {
+        e?.preventDefault(); 
+        fileInputRef.current?.click();
+    };
+
+    const handleFileSelected = async (e?: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e?.target.files?.[0];
+        if (!file) return; // user canceled
+
+        await uploadProfilePic(file);
+
+        // optional: allow re-uploading the same file again
+        e.target.value = "";
+
+        e?.preventDefault();
+        fileInputRef.current?.click();
+    };
+
+    async function uploadProfilePic(file:any ) {
+        try{
+            const user = auth.currentUser;
+            if (!user) throw new Error("Not signed in");
+
+            const token = await user.getIdToken();
+            const imageBase64 = await fileToBase64(file);
+
+            await fetch(`http://localhost:5050/profile/picture`, {
+                method: "PUT",
+                headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify({
+                imageBase64,
+                mimeType: file.type, // recommended if you added mime column
+                }),
+            });
+        } catch (err: any) {
+            console.error("Profile Pic error:", err);
+            setError(err.message);
+        }
+    
+    }
+
+    // const onFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    //     const file = e.target.files?.[0];
+    //     if (!file) return; // user cancelled
+
+    //     await uploadProfilePic(file);
+    // };
+
     return (
         <div className="profile__container">
-            <ProfileIcon className="profile__pfp" />
-            <Button onClick={uploadOnClick} type={ButtonType.TRANSPARENT}>
+            {picUrl ? <img src={picUrl} alt="Profile" /> : <ProfileIcon className="profile__pfp" />}
+            
+            <input 
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                onChange={handleFileSelected}
+                style={{ display: "none" }}
+            />
+            <Button onClick={handlePickFile} type={ButtonType.TRANSPARENT}>
                 <Upload />
             </Button>
         </div>

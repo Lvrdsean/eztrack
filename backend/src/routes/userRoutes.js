@@ -129,7 +129,30 @@ router.post('/signup', async (req, res) => {
     return res.status(500).send('Internal Server Error');
   }
 
+});
 
+router.get("/profile/picture", authenticateToken, async (req, res) => {
+  try {
+    const uid = req.user?.uid;
+    if (!uid) return res.status(401).json({ error: "Missing uid" });
+
+    const { rows } = await pool.query(
+      `SELECT profile_picture, profile_picture_mime
+       FROM users
+       WHERE uid = $1
+       LIMIT 1`,
+      [uid]
+    );
+
+    const row = rows[0];
+    if (!row || !row.profile_picture) return res.status(404).end();
+
+    res.setHeader("Content-Type", row.profile_picture_mime || "image/jpeg");
+    return res.send(row.profile_picture); // Buffer
+  } catch (err) {
+    console.error("GET /profile/picture error:", err);
+    return res.status(500).json({ error: "Server error" });
+  }
 });
 
 

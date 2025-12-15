@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import "./SignUpModal.scss";
 import Modal from "@/components/modal/Modal";
@@ -6,6 +7,10 @@ import Button from "@/components/button/Button";
 import { ButtonType } from "@/types/Button";
 import Upload from "@/assets/svg/Upload";
 import Input from "@/components/input/Input";
+import { fileToBase64 } from "@/utils/Converter";
+import { auth } from "@/lib/firebase";
+import { useEffect, useRef, useState } from "react";
+import AuthService from "@/services/AuthService";
 
 type SignUpModalProps = {
     setters: {
@@ -34,6 +39,65 @@ const SignUpModal: React.FC<SignUpModalProps> = ({
     onSuccess: handleSignUp, 
     onLogin 
 }) => {
+
+    const [picUrl, setPicUrl] = useState<string | null>(null);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        let active = true;
+        (async () => {
+            const url = await AuthService.fetchProfilePicBlobUrl();
+            if (active) setPicUrl(url);
+        })();
+        return () => { active = false; };
+    }, []);
+
+    const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+    const handlePickFile = (e?: React.MouseEvent<HTMLButtonElement>) => {
+        e?.preventDefault(); 
+        fileInputRef.current?.click();
+    };
+
+    const handleFileSelected = async (e?: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e?.target.files?.[0];
+        if (!file) return; // user canceled
+
+        await uploadProfilePic(file);
+
+        // optional: allow re-uploading the same file again
+        e.target.value = "";
+
+        e?.preventDefault();
+        fileInputRef.current?.click();
+    };
+
+    async function uploadProfilePic(file:any ) {
+        try{
+            const user = auth.currentUser;
+            if (!user) throw new Error("Not signed in");
+
+            const token = await user.getIdToken();
+            const imageBase64 = await fileToBase64(file);
+
+            await fetch(`http://localhost:5050/profile/picture`, {
+                method: "PUT",
+                headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify({
+                imageBase64,
+                mimeType: file.type, // recommended if you added mime column
+                }),
+            });
+        } catch (err: any) {
+            console.error("Sign Up error:", err);
+            setError(err.message);
+        }
+    
+    }
+
     return (
         <Modal className="signup_modal">
             <EzTrackLogo className="signup_modal__logo" />
@@ -106,9 +170,16 @@ const SignUpModal: React.FC<SignUpModalProps> = ({
                 </div>
                 <div className="signup_modal__field">
                     <p>Upload Profile Picture</p>
+                    <input 
+                        ref={fileInputRef}
+                        type="file"
+                        accept="image/*"
+                        onChange={handleFileSelected}
+                        style={{ display: "none" }}
+                    />
                     <Button
                         className="signup_modal__upload"
-                        onClick={() => {}}
+                        onClick={handlePickFile}
                         type={ButtonType.LINK}
                     >
                         <Upload />
