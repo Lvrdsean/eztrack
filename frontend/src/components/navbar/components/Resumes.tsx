@@ -109,17 +109,21 @@ const Resumes = () => {
 
     return (<>
         <div className="resumes__container">
+            <div className="resumes__header_row">
             <h2 className="resumes__header">Resumes</h2>
-            <input
-                ref={fileInputRef}
-                type="file"
-                accept="application/pdf"
-                onChange={handleFileSelected}
-                style={{ display: "none" }}
-            />
+
             <Button onClick={handlePickFile} type={ButtonType.TRANSPARENT}>
                 <Upload />
             </Button>
+            </div>
+
+            <input
+            ref={fileInputRef}
+            type="file"
+            accept="application/pdf"
+            onChange={handleFileSelected}
+            style={{ display: "none" }}
+            />
             <Table type={TableType.RESUME} row={TableRow.TOP}>
                 <p className="resumes__label">Date</p>
                 <p className="resumes__label">File Name</p>

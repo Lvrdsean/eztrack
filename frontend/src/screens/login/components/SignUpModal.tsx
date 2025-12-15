@@ -43,6 +43,14 @@ const SignUpModal: React.FC<SignUpModalProps> = ({
     const [picUrl, setPicUrl] = useState<string | null>(null);
     const [error, setError] = useState(null);
 
+    const resumeInputRef = useRef<HTMLInputElement | null>(null);
+
+    const [selectedResume, setSelectedResume] = useState<File | null>(null);
+    const [selectedPic, setSelectedPic] = useState<File | null>(null);
+    
+    const fileInputRef = useRef<HTMLInputElement | null>(null);
+    const uploadingRef = useRef(false);
+
     useEffect(() => {
         let active = true;
         (async () => {
@@ -52,8 +60,7 @@ const SignUpModal: React.FC<SignUpModalProps> = ({
         return () => { active = false; };
     }, []);
 
-    const fileInputRef = useRef<HTMLInputElement | null>(null);
-    const uploadingRef = useRef(false);
+    
 
     const handlePickFile = (e?: React.MouseEvent<HTMLButtonElement>) => {
         e?.preventDefault(); 
@@ -61,46 +68,73 @@ const SignUpModal: React.FC<SignUpModalProps> = ({
         fileInputRef.current?.click();
     };
 
-    const handleFileSelected = async (e?: React.ChangeEvent<HTMLInputElement>) => {
-        const file = e?.target.files?.[0];
-        if (!file) return; // user canceled
+    const handlePickResume = (e?: React.MouseEvent<HTMLButtonElement>) => {
+        e?.preventDefault();
+        if (uploadingRef.current) return;
+        resumeInputRef.current?.click();
+    };
 
+    const handleResumeSelected = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0] ?? null;
+        if (!file) return;
+        setSelectedResume(file);
+        e.target.value = "";
+    };
+
+    const handleFileSelected = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0] ?? null;
+        if (!file) return;
+        setSelectedPic(file);
+        e.target.value = "";
+    };
+
+    async function uploadResume(file: File) {
+        const user = auth.currentUser;
+        if (!user) throw new Error("Not signed in");
+
+        if (file.type !== "application/pdf") {
+            throw new Error("Resume must be a PDF");
+        }
+
+        const token = await user.getIdToken();
+        const fileBase64 = await fileToBase64(file);
+
+        const res = await fetch(`http://localhost:5050/profile/resumes`, {
+            method: "PUT",
+            headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({
+            fileBase64,
+            mimeType: file.type,
+            filename: file.name,
+            }),
+        });
+
+        if (!res.ok) throw new Error(`Resume upload failed (${res.status})`);
+    }
+
+    const onSignUpClick = async () => {
         if (uploadingRef.current) return;
         uploadingRef.current = true;
 
         try {
-            await uploadProfilePic(file);
-        } finally {
-            uploadingRef.current = false;
-            e.target.value = "";
-        }
-    };
+            // 1) your existing signup logic (creates Firebase user + Neon user)
+            await Promise.resolve(handleSignUp());
 
-    async function uploadProfilePic(file:any ) {
-        try{
-            const user = auth.currentUser;
-            if (!user) throw new Error("Not signed in");
+            // 2) upload profile picture if chosen
+            if (selectedPic) await uploadProfilePic(selectedPic);
 
-            const token = await user.getIdToken();
-            const imageBase64 = await fileToBase64(file);
-
-            await fetch(`http://localhost:5050/profile/picture`, {
-                method: "PUT",
-                headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${token}`,
-                },
-                body: JSON.stringify({
-                imageBase64,
-                mimeType: file.type, // recommended if you added mime column
-                }),
-            });
+            // 3) upload resume if chosen
+            if (selectedResume) await uploadResume(selectedResume);
         } catch (err: any) {
             console.error("Sign Up error:", err);
             setError(err.message);
+        } finally {
+            uploadingRef.current = false;
         }
-    
-    }
+    };
 
     return (
         <Modal className="signup_modal">
@@ -158,19 +192,24 @@ const SignUpModal: React.FC<SignUpModalProps> = ({
             <div className="signup_modal__upload_container">
                 <div className="signup_modal__field">
                     <p>Upload Resume</p>
+                    <input
+                        ref={resumeInputRef}
+                        type="file"
+                        accept="application/pdf"
+                        onChange={handleResumeSelected}
+                        style={{ display: "none" }}
+                    />
                     <Button
                         className="signup_modal__upload"
-                        onClick={() => {}}
+                        onClick={handlePickResume}
                         type={ButtonType.LINK}
                     >
                         <Upload />
                     </Button>
-                    <Button 
-                        onClick={() => {}} 
-                        type={ButtonType.LINK}
-                    >
+                    <Button onClick={handlePickResume} type={ButtonType.LINK}>
                         Browse Files
                     </Button>
+                    {selectedResume && <p className="signup_modal__file_name">{selectedResume.name}</p>}
                 </div>
                 <div className="signup_modal__field">
                     <p>Upload Profile Picture</p>
@@ -195,7 +234,7 @@ const SignUpModal: React.FC<SignUpModalProps> = ({
             </div>
             <Button
                 className="signup_modal__signup_button"
-                onClick={handleSignUp}
+                onClick={onSignUpClick}
                 type={ButtonType.BLUE}
             >
                 Sign Up
