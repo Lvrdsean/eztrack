@@ -15,6 +15,22 @@ router.get("/profile", authenticateToken, (req, res) => {
   });
 });
 
+router.get("/api/users/data/profile", authenticateToken, async (req, res) => {
+
+  req.user = decoded; // decoded.uid should exist
+  next();
+
+  const firebaseUid = req.user.uid; // UID from Firebase token (set in middleware)
+  try {
+    const userProfile = await getUserProfile(firebaseUid);
+    return res.json(userProfile);
+  } catch (err) {
+    console.error('Error fetching user profile:', err);
+    res.status(500).send('Server error');
+  } 
+
+});
+
 router.get('/api/users/profile', authenticateToken, async (req, res) => {
   try {
     const firebaseUid = req.user.uid;        // UID from Firebase token (set in middleware)

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import "./LoginScreen.scss";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ModalType } from "@/types/Modal";
 import AuthService from "@/services/AuthService";
 import LoginModal from "@/screens/login/components/LoginModal";
@@ -8,8 +8,10 @@ import ForgotPasswordModal from "@/screens/login/components/ForgotPasswordModal"
 import ResetConfirmModal from "@/screens/login/components/ResetConfirmModal";
 import SignUpModal from "@/screens/login/components/SignUpModal";
 import SignUpSuccessModal from "@/screens/login/components/SignUpSuccessModal";
-import { updateProfile } from "firebase/auth";
+import { onAuthStateChanged, updateProfile } from "firebase/auth";
 import { useNavigate } from "react-router-dom";
+import { fetchAndStoreNeonProfile, saveFirebaseProfile } from "@/localStorage";
+import { auth } from "@/lib/firebase";
 
 const LoginScreen = () => {
 
@@ -46,6 +48,25 @@ const LoginScreen = () => {
       phoneNumber
     };
 
+    useEffect(() => {
+      const unsub = onAuthStateChanged(auth, async (user) => {
+        if (!user) {
+          localStorage.removeItem("eztrack_firebase_user");
+          localStorage.removeItem("eztrack_neon_user");
+          return;
+        }
+        // store Firebase Auth profile
+        saveFirebaseProfile(user);
+
+        // store Neon DB profile
+        const token = await user.getIdToken();
+        await fetchAndStoreNeonProfile(token);
+      });
+
+      return () => unsub();
+  }, []);
+
+
     const handleLogin = async () => {
     try {
         const { user, data } = await AuthService.login(email, password);
@@ -59,12 +80,6 @@ const LoginScreen = () => {
     };
 
     const handleSignUp = async () => {
-
-      // Client-side validation (e.g., ensure email looks valid, password meets criteria)
-    //   if (!email || !password) {
-    //     // show error: fields required
-    //     return;
-    //   }
 
       try{
          // Create user in Firebase Auth

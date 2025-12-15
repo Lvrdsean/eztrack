@@ -19,5 +19,17 @@ async function findOrCreateUser(firebaseUid, email) {
   return insertResult.rows[0];  // return the newly inserted user row
 }
 
+async function getUserProfile(firebaseUid) {
+  const result = await db.query(
+    'SELECT * FROM users WHERE firebase_uid = $1',
+    [firebaseUid]
+  );
+  if (result.rows.length === 0) {
+    throw new Error('User not found');
+  }
+  
+  return result.rows[0];
+}
 
-module.exports = { findOrCreateUser };
+
+module.exports = { findOrCreateUser, getUserProfile };

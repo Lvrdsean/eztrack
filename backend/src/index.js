@@ -14,6 +14,7 @@ app.get("/", (req, res) => res.send("Backend API is running!"));
 
 // API routes
 app.use("/api/users", userRoutes);
+app.use("/api/users/data/profile", userRoutes);
 app.use("/api/users/profile", userRoutes);
 
 const PORT = process.env.PORT || 5050;

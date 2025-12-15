@@ -1,6 +1,8 @@
 import "./Info.scss";
 import Mail from "@/assets/svg/Mail";
 import Phone from "@/assets/svg/Phone";
+import { getNeonProfile } from "@/localStorage";
+import { useEffect } from "react";
 
 type InfoProps = {
     name?: string;
@@ -10,6 +12,15 @@ type InfoProps = {
 };
 
 const Info: React.FC<InfoProps> = ({ name, position, email, phoneNumber }) => {
+    const user = getNeonProfile();
+
+    useEffect(() => {
+        if (user) {
+            // You can set default values based on the user object if needed
+            console.log(user);
+        }   
+    }, [user]);
+
     return (
         <div className="info__container">
             <h1 className="info__name">{name}John Doe</h1>

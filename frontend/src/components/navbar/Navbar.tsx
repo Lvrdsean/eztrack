@@ -22,6 +22,9 @@ const Navbar: React.FC = () => {
         try{
             // Call AuthService to log out
             await AuthService.logout();
+            localStorage.removeItem("eztrack_firebase_user");
+            localStorage.removeItem("eztrack_neon_user");
+
             // Redirect to login
             navigate("/");
         } catch (error) {
