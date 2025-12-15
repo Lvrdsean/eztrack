@@ -131,27 +131,87 @@ router.post('/signup', async (req, res) => {
 
 });
 
-router.get("/profile/picture", authenticateToken, async (req, res) => {
+router.get("/picture", authenticateToken, async (req, res) => {
   try {
-    const uid = req.user?.uid;
-    if (!uid) return res.status(401).json({ error: "Missing uid" });
+    console.log("[GET /profile/picture] hit");
+
+    const firebaseUid = req.user?.uid;
+    if (!firebaseUid) {
+      return res.status(401).json({ error: "Missing Firebase uid on req.user" });
+    }
 
     const { rows } = await pool.query(
       `SELECT profile_picture, profile_picture_mime
        FROM users
-       WHERE uid = $1
+       WHERE firebase_uid = $1
        LIMIT 1`,
-      [uid]
+      [firebaseUid]
     );
 
-    const row = rows[0];
-    if (!row || !row.profile_picture) return res.status(404).end();
+    if (rows.length === 0) {
+      return res.status(404).json({
+        error: "User not found in users table for firebase_uid",
+        firebaseUid,
+      });
+    }
 
-    res.setHeader("Content-Type", row.profile_picture_mime || "image/jpeg");
-    return res.send(row.profile_picture); // Buffer
+    const pic = rows[0].profile_picture;
+    if (!pic) {
+      return res.status(404).json({ error: "No profile picture set" });
+    }
+
+    res.setHeader("Content-Type", rows[0].profile_picture_mime || "image/jpeg");
+    return res.send(pic); 
   } catch (err) {
-    console.error("GET /profile/picture error:", err);
-    return res.status(500).json({ error: "Server error" });
+    console.error("[GET /profile/picture] ERROR:", err);
+    return res.status(500).json({
+      error: "Server error",
+      message: err?.message,
+      code: err?.code,
+    });
+  }
+});
+
+router.put("/picture", authenticateToken, async (req, res) => {
+  try {
+    console.log("[PUT /profile/picture] hit");
+
+    const firebaseUid = req.user?.uid; // <-- Firebase UID from token
+    if (!firebaseUid) {
+      return res.status(401).json({ error: "Missing Firebase uid on req.user" });
+    }
+
+    const { imageBase64, mimeType } = req.body || {};
+    if (!imageBase64) {
+      return res.status(400).json({ error: "Missing imageBase64" });
+    }
+
+    const buffer = Buffer.from(imageBase64, "base64");
+
+    const result = await pool.query(
+      `UPDATE users
+       SET profile_picture = $1,
+           profile_picture_mime = $2
+       WHERE firebase_uid = $3`,
+      [buffer, mimeType || "image/jpeg", firebaseUid]
+    );
+
+    // If 0 rows updated, the Neon user row does not exist for this firebase_uid
+    if (result.rowCount === 0) {
+      return res.status(404).json({
+        error: "User not found in users table for firebase_uid",
+        firebaseUid,
+      });
+    }
+
+    return res.sendStatus(204);
+  } catch (err) {
+    console.error("[PUT /profile/picture] ERROR:", err);
+    return res.status(500).json({
+      error: "Server error",
+      message: err?.message,
+      code: err?.code,
+    });
   }
 });
 

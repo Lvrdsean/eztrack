@@ -25,9 +25,11 @@ const Profile = () => {
     }, []);
 
     const fileInputRef = useRef<HTMLInputElement | null>(null);
+    const uploadingRef = useRef(false);
 
     const handlePickFile = (e?: React.MouseEvent<HTMLButtonElement>) => {
         e?.preventDefault(); 
+        if (uploadingRef.current) return;
         fileInputRef.current?.click();
     };
 
@@ -35,13 +37,15 @@ const Profile = () => {
         const file = e?.target.files?.[0];
         if (!file) return; // user canceled
 
-        await uploadProfilePic(file);
+        if (uploadingRef.current) return;
+        uploadingRef.current = true;
 
-        // optional: allow re-uploading the same file again
-        e.target.value = "";
-
-        e?.preventDefault();
-        fileInputRef.current?.click();
+        try {
+            await uploadProfilePic(file); 
+        } finally {
+            uploadingRef.current = false;
+            e.target.value = "";
+        }
     };
 
     async function uploadProfilePic(file:any ) {
