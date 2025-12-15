@@ -3,6 +3,7 @@ import pool from "../config/db.js";
 import admin from "../config/firebaseAdmin.js"; 
 import { getUsers, createUser } from "../controllers/UserController.js";
 import { authenticateToken } from "../middleware/authenticateToken.js";
+import { getUserIdByFirebaseUid } from "../services/UserService.js";
 
 const router = express.Router();
 router.get("/", getUsers);
@@ -214,6 +215,67 @@ router.put("/picture", authenticateToken, async (req, res) => {
     });
   }
 });
+
+router.get("/credentials", authenticateToken, async (req, res) => {
+  try {
+    const firebaseUid = req.user?.uid;
+    if (!firebaseUid) return res.status(401).json({ error: "Missing Firebase uid" });
+
+    const userId = await getUserIdByFirebaseUid(pool, firebaseUid);
+    if (!userId) {
+      return res.status(404).json({ error: "User not found in Neon for firebase_uid", firebaseUid });
+    }
+
+    const { rows } = await pool.query(
+      `SELECT id,
+              company_credentials,
+              username_credentials,
+              password_credentials,
+              login_link
+       FROM credentials
+       WHERE user_id = $1
+       ORDER BY id DESC`,
+      [userId]
+    );
+
+    return res.json(rows);
+  } catch (err) {
+    console.error("[GET /credentials] ERROR:", err);
+    return res.status(500).json({ error: "Server error", message: err?.message });
+  }
+});
+
+router.post("/credentials", authenticateToken, async (req, res) => {
+  try {
+    const firebaseUid = req.user?.uid;
+    if (!firebaseUid) return res.status(401).json({ error: "Missing Firebase uid" });
+
+    const { companyName, username, password, loginLink } = req.body || {};
+    if (!companyName || !username || !password) {
+      return res.status(400).json({ error: "companyName, username, and password are required" });
+    }
+
+    const userId = await getUserIdByFirebaseUid(pool, firebaseUid);
+    if (!userId) {
+      return res.status(404).json({ error: "User not found in Neon for firebase_uid", firebaseUid });
+    }
+
+    const { rows } = await pool.query(
+      `INSERT INTO credentials (
+         user_id, company_credentials, username_credentials, password_credentials, login_link
+       )
+       VALUES ($1, $2, $3, $4, $5)
+       RETURNING id, company_credentials, username_credentials, password_credentials, login_link`,
+      [userId, companyName, username, password, loginLink ?? null]
+    );
+
+    return res.status(201).json(rows[0]);
+  } catch (err) {
+    console.error("[POST /credentials] ERROR:", err);
+    return res.status(500).json({ error: "Server error", message: err?.message });
+  }
+});
+
 
 
 export default router;
