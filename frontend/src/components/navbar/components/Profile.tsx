@@ -42,6 +42,7 @@ const Profile = () => {
 
         try {
             await uploadProfilePic(file); 
+            await loadProfilePic();
         } finally {
             uploadingRef.current = false;
             e.target.value = "";
@@ -73,6 +74,22 @@ const Profile = () => {
         }
     
     }
+
+    async function loadProfilePic() {
+        const user = auth.currentUser;
+        if (!user) return;
+
+        const token = await user.getIdToken();
+        const res = await fetch("http://localhost:5050/profile/picture", {
+            headers: { Authorization: `Bearer ${token}` },
+        });
+
+        if (!res.ok) throw new Error(`Picture load failed (${res.status})`);
+
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        setPicUrl(url);
+        }
 
     return (
         <div className="profile__container">
