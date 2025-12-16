@@ -1,0 +1,31 @@
+@use "@sass/colors" as colors;
+
+.pagination {
+    &__container {
+        margin-top: 15px;
+        border-bottom: 1px solid colors.$gray-45;
+    }
+
+    &__pagination {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    &__pagination_text {
+        color: colors.$black;
+        border-radius: 0;
+        border: none;
+
+        &--gray {
+            color: colors.$gray-85;
+        }
+    }
+
+    &__arrow {
+        rotate: -180deg;
+    }
+}
