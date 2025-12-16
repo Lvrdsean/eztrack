@@ -17,7 +17,7 @@ const ProfileModal: React.FC<ProfileModalProps> = ({ onClose }) => {
             outsideClickClose={true}
             onClose={onClose}
         >
-            <Profile uploadOnClick={() => {}} />
+            <Profile/>
             <Info />
             <div className="profile_modal__content">
                 <Resumes />

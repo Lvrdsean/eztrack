@@ -24,3 +24,9 @@
         color: colors.$gray-90;
     }
 }
+
+.resumes__header_row {
+  display: flex;
+  align-items: center;
+  gap: 12px; // spacing between text and icon
+}

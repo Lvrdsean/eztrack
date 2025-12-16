@@ -1,24 +1,37 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import "./Info.scss";
 import Mail from "@/assets/svg/Mail";
 import Phone from "@/assets/svg/Phone";
+import { getNeonProfile } from "@/localStorage";
 
-type InfoProps = {
-    name?: string;
-    position?: string;
-    email?: string;
-    phoneNumber?: string;
-};
+const Info = () => {
+    const user = getNeonProfile()[0];
 
-const Info: React.FC<InfoProps> = ({ name, position, email, phoneNumber }) => {
+    function formatPhoneNumber(value: any) {
+        if (!value) return "";
+
+        // remove all non-digits
+        const digits = value.toString().replace(/\D/g, "");
+
+        if (digits.length !== 10) return value; // or return ""
+
+        const area = digits.slice(0, 3);
+        const prefix = digits.slice(3, 6);
+        const line = digits.slice(6);
+
+        return `(${area}) ${prefix}-${line}`;
+    }
+
+
     return (
         <div className="info__container">
-            <h1 className="info__name">{name}John Doe</h1>
-            <h2 className="info__position">{position}Software Engineer</h2>
+            <h1 className="info__name">{user.first_name} {user.last_name}</h1>
+            <h2 className="info__position">{user.position}</h2>
             <div className="info__contact_container">
                 <Mail />
-                <p className="info__contact">{email}lq4QH@example.com</p>
+                <p className="info__contact">{user.email}</p>
                 <Phone />
-                <p className="info__contact">{phoneNumber}(123) 456-7890</p>
+                <p className="info__contact">{formatPhoneNumber(user.phone_number)}</p>
             </div>
         </div>
     );

@@ -3,6 +3,7 @@ import pool from "../config/db.js";
 import admin from "../config/firebaseAdmin.js"; 
 import { getUsers, createUser } from "../controllers/UserController.js";
 import { authenticateToken } from "../middleware/authenticateToken.js";
+import { getUserIdByFirebaseUid } from "../services/UserService.js";
 
 const router = express.Router();
 router.get("/", getUsers);
@@ -13,6 +14,22 @@ router.get("/profile", authenticateToken, (req, res) => {
     message: "Token verified successfully!",
     user: req.user,
   });
+});
+
+router.get("/api/users/data/profile", authenticateToken, async (req, res) => {
+
+  req.user = decoded; // decoded.uid should exist
+  next();
+
+  const firebaseUid = req.user.uid; // UID from Firebase token (set in middleware)
+  try {
+    const userProfile = await getUserProfile(firebaseUid);
+    return res.json(userProfile);
+  } catch (err) {
+    console.error('Error fetching user profile:', err);
+    res.status(500).send('Server error');
+  } 
+
 });
 
 router.get('/api/users/profile', authenticateToken, async (req, res) => {
@@ -113,8 +130,223 @@ router.post('/signup', async (req, res) => {
     return res.status(500).send('Internal Server Error');
   }
 
-
 });
 
+router.get("/picture", authenticateToken, async (req, res) => {
+  try {
+    console.log("[GET /profile/picture] hit");
+
+    const firebaseUid = req.user?.uid;
+    if (!firebaseUid) {
+      return res.status(401).json({ error: "Missing Firebase uid on req.user" });
+    }
+
+    const { rows } = await pool.query(
+      `SELECT profile_picture, profile_picture_mime
+       FROM users
+       WHERE firebase_uid = $1
+       LIMIT 1`,
+      [firebaseUid]
+    );
+
+    if (rows.length === 0) {
+      return res.status(404).json({
+        error: "User not found in users table for firebase_uid",
+        firebaseUid,
+      });
+    }
+
+    const pic = rows[0].profile_picture;
+    if (!pic) {
+      return res.status(404).json({ error: "No profile picture set" });
+    }
+
+    res.setHeader("Content-Type", rows[0].profile_picture_mime || "image/jpeg");
+    return res.send(pic); 
+  } catch (err) {
+    console.error("[GET /profile/picture] ERROR:", err);
+    return res.status(500).json({
+      error: "Server error",
+      message: err?.message,
+      code: err?.code,
+    });
+  }
+});
+
+router.put("/picture", authenticateToken, async (req, res) => {
+  try {
+    console.log("[PUT /profile/picture] hit");
+
+    const firebaseUid = req.user?.uid; // <-- Firebase UID from token
+    if (!firebaseUid) {
+      return res.status(401).json({ error: "Missing Firebase uid on req.user" });
+    }
+
+    const { imageBase64, mimeType } = req.body || {};
+    if (!imageBase64) {
+      return res.status(400).json({ error: "Missing imageBase64" });
+    }
+
+    const buffer = Buffer.from(imageBase64, "base64");
+
+    const result = await pool.query(
+      `UPDATE users
+       SET profile_picture = $1,
+           profile_picture_mime = $2
+       WHERE firebase_uid = $3`,
+      [buffer, mimeType || "image/jpeg", firebaseUid]
+    );
+
+    // If 0 rows updated, the Neon user row does not exist for this firebase_uid
+    if (result.rowCount === 0) {
+      return res.status(404).json({
+        error: "User not found in users table for firebase_uid",
+        firebaseUid,
+      });
+    }
+
+    return res.sendStatus(204);
+  } catch (err) {
+    console.error("[PUT /profile/picture] ERROR:", err);
+    return res.status(500).json({
+      error: "Server error",
+      message: err?.message,
+      code: err?.code,
+    });
+  }
+});
+
+router.get("/credentials", authenticateToken, async (req, res) => {
+  try {
+    const firebaseUid = req.user?.uid;
+    if (!firebaseUid) return res.status(401).json({ error: "Missing Firebase uid" });
+
+    const userId = await getUserIdByFirebaseUid(pool, firebaseUid);
+    if (!userId) {
+      return res.status(404).json({ error: "User not found in Neon for firebase_uid", firebaseUid });
+    }
+
+    const { rows } = await pool.query(
+      `SELECT id,
+              company_credentials,
+              username_credentials,
+              password_credentials,
+              login_link
+       FROM credentials
+       WHERE user_id = $1
+       ORDER BY id DESC`,
+      [userId]
+    );
+
+    return res.json(rows);
+  } catch (err) {
+    console.error("[GET /credentials] ERROR:", err);
+    return res.status(500).json({ error: "Server error", message: err?.message });
+  }
+});
+
+router.post("/credentials", authenticateToken, async (req, res) => {
+  try {
+    const firebaseUid = req.user?.uid;
+    if (!firebaseUid) return res.status(401).json({ error: "Missing Firebase uid" });
+
+    const { companyName, username, password, loginLink } = req.body || {};
+    if (!companyName || !username || !password) {
+      return res.status(400).json({ error: "companyName, username, and password are required" });
+    }
+
+    const userId = await getUserIdByFirebaseUid(pool, firebaseUid);
+    if (!userId) {
+      return res.status(404).json({ error: "User not found in Neon for firebase_uid", firebaseUid });
+    }
+
+    const { rows } = await pool.query(
+      `INSERT INTO credentials (
+         user_id, company_credentials, username_credentials, password_credentials, login_link
+       )
+       VALUES ($1, $2, $3, $4, $5)
+       RETURNING id, company_credentials, username_credentials, password_credentials, login_link`,
+      [userId, companyName, username, password, loginLink ?? null]
+    );
+
+    return res.status(201).json(rows[0]);
+  } catch (err) {
+    console.error("[POST /credentials] ERROR:", err);
+    return res.status(500).json({ error: "Server error", message: err?.message });
+  }
+});
+
+router.put("/resumes", authenticateToken, async (req, res) => {
+  try {
+    const firebaseUid = req.user?.uid;
+    if (!firebaseUid) return res.status(401).json({ error: "Missing uid" });
+
+    const userId = await getUserIdByFirebaseUid(pool, firebaseUid);
+    if (!userId) return res.status(404).json({ error: "User not found" });
+
+    const { fileBase64, filename, mimeType } = req.body;
+    if (!fileBase64) return res.status(400).json({ error: "Missing fileBase64" });
+
+    const buffer = Buffer.from(fileBase64, "base64");
+
+    const { rows } = await pool.query(
+      `INSERT INTO resumes (user_id, resume_name, resume_bytes, resume_mime)
+       VALUES ($1, $2, $3, $4)
+       RETURNING id, resume_name, date`,
+      [userId, filename, buffer, mimeType || "application/pdf"]
+    );
+
+    const resumeId = rows[0].id;
+
+    await pool.query(
+      `UPDATE resumes SET resume_link = $1 WHERE id = $2`,
+      [`/resumes/${resumeId}/file`, resumeId]
+    );
+
+    res.status(201).json(rows[0]);
+  } catch (err) {
+    console.error("[PUT /resumes]", err);
+    res.status(500).json({ error: "Server error" });
+  }
+});
+
+router.get("/resumes", authenticateToken, async (req, res) => {
+  const firebaseUid = req.user?.uid;
+  const userId = await getUserIdByFirebaseUid(pool, firebaseUid);
+
+  const { rows } = await pool.query(
+    `SELECT id, resume_name, resume_link, date
+     FROM resumes
+     WHERE user_id = $1
+     ORDER BY date DESC`,
+    [userId]
+  );
+
+  res.json(rows);
+});
+
+router.get("/resumes/:id/file", authenticateToken, async (req, res) => {
+  const firebaseUid = req.user?.uid;
+  const userId = await getUserIdByFirebaseUid(pool, firebaseUid);
+
+  const resumeId = Number(req.params.id);
+
+  const { rows } = await pool.query(
+    `SELECT resume_bytes, resume_mime, resume_name
+     FROM resumes
+     WHERE id = $1 AND user_id = $2`,
+    [resumeId, userId]
+  );
+
+  if (!rows.length) return res.sendStatus(404);
+
+  res.setHeader("Content-Type", rows[0].resume_mime || "application/pdf");
+  res.setHeader(
+    "Content-Disposition",
+    `inline; filename="${rows[0].resume_name}"`
+  );
+
+  res.send(rows[0].resume_bytes);
+});
 
 export default router;
