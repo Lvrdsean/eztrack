@@ -1,0 +1,14 @@
+@use "@sass/colors" as colors;
+
+.dashboard_table {
+    &__label {
+        font-size: 16px;
+        font-weight: 510;
+    }
+
+    &__content {
+        font-size: 16px;
+        font-weight: 400;
+        color: colors.$gray-90;
+    }
+}

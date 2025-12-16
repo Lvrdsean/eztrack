@@ -27,55 +27,8 @@
         grid-row: 1;
     }
 
-    &__buttons {
-        display: flex;
-        flex-direction: row;
-        gap: 10px;
-    }
-
-    &__filters {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto auto auto;
-        background-color: colors.$white;
-        gap: 10px;
-        margin-top: 20px;
-        padding: 10px 15px;
-        border-radius: 10px;
-        box-shadow: 0 2px 2px rgba(0, 0, 0, 0.5);
-        white-space: nowrap;
-    }
-
     &__bottom {
         grid-column: 1;
         grid-row: 2;
-    }
-
-    &__pagination {
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 15px;
-    }
-
-    &__pagination_text {
-        color: colors.$black;
-        border-radius: 0;
-        border: none;
-
-        &--gray {
-            color: colors.$gray-85;
-        }
-    }
-
-    &__arrow {
-        rotate: -180deg;
-    }
-
-    &__pagination_container {
-        margin-top: 15px;
-        border-bottom: 1px solid colors.$gray-45;
     }
 }
